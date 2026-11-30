@@ -1,0 +1,68 @@
+<!--
+  姓名：单海晟
+  学号：24001010307
+  时间：2026-11-30
+  大模型：DeepSeek-V4.1-Flash
+  说明：项目首页，展示个人信息、项目信息与全部已完成页面的导航入口。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>单海晟 · 全栈作品集</title>
+  <meta name="description" content="单海晟（24001010307）全栈项目首页，汇总所有已完成页面的导航入口。">
+  <link rel="stylesheet" href="css/shan_style.css">
+</head>
+<body>
+  <canvas id="shanBgCanvas" class="shan_bg-canvas" aria-hidden="true"></canvas>
+  <div class="shan_glow shan_glow--cyan" aria-hidden="true"></div>
+  <div class="shan_glow shan_glow--violet" aria-hidden="true"></div>
+
+  <main class="shan_page">
+    <header class="shan_header shan_reveal">
+      <p class="shan_eyebrow">
+        <span class="shan_eyebrow-dot"></span>
+        学号 24001010307 · 单海晟
+      </p>
+      <h1 class="shan_title">单海晟 · 全栈作品集</h1>
+      <p class="shan_subtitle">
+        基于原生 HTML / CSS / JavaScript 与 Node.js + Express 构建的课程实践项目，
+        所有已完成页面均可在下方导航中直达。
+      </p>
+
+      <div class="shan_meta">
+        <div class="shan_meta-item">
+          <span class="shan_meta-label">项目名称</span>
+          <span class="shan_meta-value">单海晟 · 全栈作品集</span>
+        </div>
+        <div class="shan_meta-item">
+          <span class="shan_meta-label">项目类别</span>
+          <span class="shan_meta-value">自选</span>
+        </div>
+        <div class="shan_meta-item">
+          <span class="shan_meta-label">技术栈</span>
+          <span class="shan_meta-value">HTML · CSS · JS · Express</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="shan_section shan_reveal" aria-labelledby="shanNavTitle">
+      <div class="shan_section-head">
+        <h2 class="shan_section-title" id="shanNavTitle">页面导航</h2>
+        <p class="shan_section-desc">点击卡片进入对应页面，后续完成的页面会持续追加。</p>
+      </div>
+      <nav id="shanNavList" class="shan_nav" aria-label="页面导航列表"></nav>
+      <p id="shanNavEmpty" class="shan_empty" hidden>暂无其他已完成的页面。</p>
+    </section>
+
+    <footer class="shan_footer">
+      <span>单海晟 · 24001010307</span>
+      <span>大模型：DeepSeek-V4.1-Flash</span>
+    </footer>
+  </main>
+
+  <script src="js/shan_index.js"></script>
+  <script src="js/shan_bg.js"></script>
+</body>
+</html>
