@@ -206,3 +206,15 @@
 ```
 
 产出：CSS 重命名为 shanhaisheng.css / shanhaisheng_admin.css 并全站替换引用；新增 docs/test_record.md（15 项接口测试、401 拦截、375/430/480 视口兼容性测试）；提交并推送全部改动到 GitHub。
+
+---
+
+## 2026-12-07 15:20 | DeepSeek-V4.1-Flash
+
+提示词全文：
+
+```text
+我的启动文件无法正常启动到首页
+```
+
+产出：定位到 UTF-8 批处理中的中文注释导致 cmd 按代码页解析错位、脚本中断；改为 ASCII 编码的 start_project.bat 启动器 + UTF-8 BOM 的 start_project.ps1 逻辑（启动服务并等待健康检查通过后再打开首页），start_backend.bat 同步改为纯 ASCII；已实测启动成功、首页可访问。

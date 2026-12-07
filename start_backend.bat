@@ -1,12 +1,12 @@
-REM 姓名：单海晟
-REM 学号：24001010307
-REM 时间：2026-11-30
-REM 大模型：DeepSeek-V4.1-Flash
-REM 说明：双击运行后端服务（自动安装依赖并启动 Node.js，端口 9307）。
+REM Name: Shan Haisheng
+REM Student ID: 24001010307
+REM Date: 2026-11-30
+REM Model: DeepSeek-V4.1-Flash
+REM Note: Start backend only (no MySQL service check, no browser).
 
 @echo off
 chcp 65001 >nul
-title Shan Portfolio Backend
+title Shan Meituan Backend
 cd /d "%~dp0backend"
 
 if not exist node_modules (
