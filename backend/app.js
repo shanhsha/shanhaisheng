@@ -12,6 +12,12 @@ const express = require('express');
 const cors = require('cors');
 
 const shanHealthRouter = require('./routes/shan_health');
+const shanDatabaseRouter = require('./routes/shan_databaseTest');
+const shanAuthRouter = require('./routes/shan_auth');
+const shanPublicRouter = require('./routes/shan_public');
+const shanUserRouter = require('./routes/shan_user');
+const shanAdminRouter = require('./routes/shan_admin');
+const shanAiRouter = require('./routes/shan_ai');
 
 const shanApp = express();
 
@@ -22,6 +28,12 @@ shanApp.use(express.urlencoded({ extended: false }));
 
 // 所有接口统一挂载在 /api 前缀下
 shanApp.use('/api', shanHealthRouter);
+shanApp.use('/api', shanDatabaseRouter);
+shanApp.use('/api', shanAuthRouter);
+shanApp.use('/api', shanPublicRouter);
+shanApp.use('/api', shanUserRouter);
+shanApp.use('/api', shanAdminRouter);
+shanApp.use('/api', shanAiRouter);
 
 // 托管前端静态资源
 shanApp.use(express.static(path.join(__dirname, '..', 'frontend')));
