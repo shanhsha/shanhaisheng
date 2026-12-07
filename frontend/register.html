@@ -1,0 +1,78 @@
+<!--
+  姓名：单海晟
+  学号：24001010307
+  时间：2026-12-03
+  大模型：DeepSeek-V4.1-Flash
+  说明：注册页，包含用户名、手机号、密码校验与注册接口调用。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>注册 · 单海晟的美团</title>
+  <link rel="stylesheet" href="css/shan_style.css">
+</head>
+<body data-page="register">
+  <div class="shan_app shan_app--plain">
+    <header class="shan_subheader">
+      <a class="shan_subheader__back" href="index.html" aria-label="返回首页">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_back"></use></svg>
+      </a>
+      <h1 class="shan_subheader__title">注册</h1>
+      <span style="width:32px;"></span>
+    </header>
+
+    <main class="shan_page" style="padding-top:16px;">
+      <form class="shan_form" id="shanRegisterForm" novalidate>
+        <p class="shan_form__title">创建账号</p>
+        <p class="shan_form__subtitle">注册后即可享受外卖点餐服务</p>
+
+        <div class="shan_field">
+          <label class="shan_field__label" for="shanRegUsername">用户名</label>
+          <div class="shan_field__control">
+            <svg class="shan_icon shan_icon--18" style="color:#B0B0B0;"><use href="images/shan_icons.svg#shan_icon_user"></use></svg>
+            <input id="shanRegUsername" type="text" autocomplete="username" placeholder="3-20 位字母、数字或下划线">
+          </div>
+          <p class="shan_field__error" id="shanRegUsernameError"></p>
+        </div>
+
+        <div class="shan_field">
+          <label class="shan_field__label" for="shanRegPhone">手机号</label>
+          <div class="shan_field__control">
+            <svg class="shan_icon shan_icon--18" style="color:#B0B0B0;"><use href="images/shan_icons.svg#shan_icon_location"></use></svg>
+            <input id="shanRegPhone" type="tel" autocomplete="tel" placeholder="请输入 11 位手机号">
+          </div>
+          <p class="shan_field__error" id="shanRegPhoneError"></p>
+        </div>
+
+        <div class="shan_field">
+          <label class="shan_field__label" for="shanRegPassword">密码</label>
+          <div class="shan_field__control">
+            <svg class="shan_icon shan_icon--18" style="color:#B0B0B0;"><use href="images/shan_icons.svg#shan_icon_bag"></use></svg>
+            <input id="shanRegPassword" type="password" autocomplete="new-password" placeholder="6-20 位字母、数字或符号">
+          </div>
+          <p class="shan_field__error" id="shanRegPasswordError"></p>
+        </div>
+
+        <div class="shan_field">
+          <label class="shan_field__label" for="shanRegConfirm">确认密码</label>
+          <div class="shan_field__control">
+            <svg class="shan_icon shan_icon--18" style="color:#B0B0B0;"><use href="images/shan_icons.svg#shan_icon_bag"></use></svg>
+            <input id="shanRegConfirm" type="password" autocomplete="new-password" placeholder="请再次输入密码">
+          </div>
+          <p class="shan_field__error" id="shanRegConfirmError"></p>
+        </div>
+
+        <button class="shan_btn shan_btn--block" type="submit" style="margin-top:18px;">注册并登录</button>
+        <p class="shan_form__foot">已有账号？<a href="login.html">去登录</a></p>
+      </form>
+
+      <div class="shan_footer-links">单海晟 · 24001010307 · 美团模仿与制作</div>
+    </main>
+  </div>
+
+  <script src="js/shan_common.js"></script>
+  <script src="js/shan_auth.js"></script>
+</body>
+</html>

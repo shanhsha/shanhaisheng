@@ -1,0 +1,69 @@
+<!--
+  姓名：单海晟
+  学号：24001010307
+  时间：2026-12-03
+  大模型：DeepSeek-V4.1-Flash
+  说明：商家列表页，支持分类筛选、排序与分页加载更多。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>商家列表 · 单海晟的美团</title>
+  <link rel="stylesheet" href="css/shan_style.css">
+</head>
+<body data-page="list">
+  <div class="shan_app">
+    <header class="shan_subheader">
+      <a class="shan_subheader__back" href="index.html" aria-label="返回首页">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_back"></use></svg>
+      </a>
+      <h1 class="shan_subheader__title">全部商家</h1>
+      <a class="shan_subheader__back" href="search.html" aria-label="搜索">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_search"></use></svg>
+      </a>
+    </header>
+
+    <div class="shan_filter" id="shanCategoryFilter"></div>
+
+    <div class="shan_sort" id="shanSortBar">
+      <button class="shan_sort__item shan_sort__item--active" data-sort="default" type="button">综合排序</button>
+      <button class="shan_sort__item" data-sort="rating" type="button">评分最高</button>
+      <button class="shan_sort__item" data-sort="sales" type="button">销量最高</button>
+      <button class="shan_sort__item" data-sort="delivery" type="button">配送最快</button>
+    </div>
+
+    <main class="shan_page" style="padding-top:12px;">
+      <div id="shanShopList"></div>
+      <div class="shan_loading" id="shanListTip">加载中...</div>
+    </main>
+
+    <a class="shan_backtop" href="javascript:void(0)" aria-label="返回顶部">
+      <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_back" style="transform:rotate(90deg);"></use></svg>
+    </a>
+
+    <nav class="shan_tabbar" aria-label="底部导航">
+      <a class="shan_tabbar__item" data-tab="home" href="index.html">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_home"></use></svg>
+        <span>首页</span>
+      </a>
+      <a class="shan_tabbar__item" data-tab="list" href="list.html">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_fastfood"></use></svg>
+        <span>分类</span>
+      </a>
+      <a class="shan_tabbar__item" data-tab="orders" href="orders.html">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_order"></use></svg>
+        <span>订单</span>
+      </a>
+      <a class="shan_tabbar__item" data-tab="profile" href="profile.html">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_mine"></use></svg>
+        <span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/shan_common.js"></script>
+  <script src="js/shan_list.js"></script>
+</body>
+</html>

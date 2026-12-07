@@ -1,0 +1,56 @@
+<!--
+  姓名：单海晟
+  学号：24001010307
+  时间：2026-12-07
+  大模型：DeepSeek-V4.1-Flash
+  说明：数据库连接测试页（后台调试工具），输入 MySQL 用户名与密码验证连接。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接测试 · 单海晟</title>
+  <link rel="stylesheet" href="css/shan_style.css">
+</head>
+<body>
+  <div class="shan_app shan_app--plain">
+    <header class="shan_subheader">
+      <a class="shan_subheader__back" href="index.html" aria-label="返回首页">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_back"></use></svg>
+      </a>
+      <h1 class="shan_subheader__title">数据库连接测试</h1>
+      <span style="width:32px;"></span>
+    </header>
+
+    <main class="shan_page" style="padding-top:16px;">
+      <form class="shan_form" id="shanDbForm" novalidate>
+        <p class="shan_form__title">连接 MySQL</p>
+        <p class="shan_form__subtitle">主机与数据库名由后端 .env 统一配置，此处仅校验账号密码。</p>
+
+        <div class="shan_field">
+          <label class="shan_field__label" for="shanDbUser">用户名</label>
+          <div class="shan_field__control">
+            <input id="shanDbUser" type="text" autocomplete="username" placeholder="例如 root">
+          </div>
+        </div>
+
+        <div class="shan_field">
+          <label class="shan_field__label" for="shanDbPassword">密码</label>
+          <div class="shan_field__control">
+            <input id="shanDbPassword" type="password" autocomplete="current-password" placeholder="请输入数据库密码">
+          </div>
+        </div>
+
+        <button class="shan_btn shan_btn--block" id="shanDbSubmit" type="submit" style="margin-top:18px;">建立连接</button>
+      </form>
+
+      <div class="shan_result" id="shanDbResult" hidden></div>
+
+      <div class="shan_footer-links">单海晟 · 24001010307 · 美团模仿与制作</div>
+    </main>
+  </div>
+
+  <script src="js/shan_database.js"></script>
+</body>
+</html>

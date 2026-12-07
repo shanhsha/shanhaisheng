@@ -1,0 +1,100 @@
+<!--
+  姓名：单海晟
+  学号：24001010307
+  时间：2026-12-03
+  大模型：DeepSeek-V4.1-Flash
+  说明：个人中心页，展示用户信息、订单入口、收藏商家与退出登录。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>个人中心 · 单海晟的美团</title>
+  <link rel="stylesheet" href="css/shan_style.css">
+</head>
+<body data-page="profile">
+  <div class="shan_app">
+    <section class="shan_profile-head">
+      <div class="shan_profile-head__avatar">
+        <svg class="shan_icon shan_icon--28"><use href="images/shan_icons.svg#shan_icon_user"></use></svg>
+      </div>
+      <div style="flex:1;min-width:0;">
+        <p class="shan_profile-head__name" id="shanProfileName">加载中...</p>
+        <p class="shan_profile-head__desc" id="shanProfilePhone">--</p>
+      </div>
+      <a class="shan_btn shan_btn--sm shan_btn--dark" href="orders.html">我的订单</a>
+    </section>
+
+    <main class="shan_page">
+      <section class="shan_profile-grid">
+        <a class="shan_profile-grid__item" href="orders.html">
+          <span class="shan_profile-grid__icon"><svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_order"></use></svg></span>
+          <span>全部订单</span>
+        </a>
+        <a class="shan_profile-grid__item" href="cart.html">
+          <span class="shan_profile-grid__icon"><svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_cart"></use></svg></span>
+          <span>购物车</span>
+        </a>
+        <a class="shan_profile-grid__item" href="#shanFavoriteSection">
+          <span class="shan_profile-grid__icon"><svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_favorite"></use></svg></span>
+          <span>我的收藏</span>
+        </a>
+        <a class="shan_profile-grid__item" href="index.html">
+          <span class="shan_profile-grid__icon"><svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_home"></use></svg></span>
+          <span>回到首页</span>
+        </a>
+      </section>
+
+      <section class="shan_section" id="shanFavoriteSection">
+        <div class="shan_section__head">
+          <h2 class="shan_section__title">我的收藏</h2>
+          <span class="shan_section__more" id="shanFavoriteCount">0 家</span>
+        </div>
+        <div id="shanFavoriteList"></div>
+      </section>
+
+      <section class="shan_menu">
+        <a class="shan_menu__item" href="admin/login.html" id="shanAdminEntry" style="display:none;">
+          <svg class="shan_icon" style="color:#A97A00;"><use href="images/shan_icons.svg#shan_icon_chart"></use></svg>
+          后台管理
+          <svg class="shan_icon shan_icon--18 shan_icon--arrow"><use href="images/shan_icons.svg#shan_icon_arrow"></use></svg>
+        </a>
+        <a class="shan_menu__item" href="database.html">
+          <svg class="shan_icon" style="color:#A97A00;"><use href="images/shan_icons.svg#shan_icon_shop"></use></svg>
+          数据库连接测试
+          <svg class="shan_icon shan_icon--18 shan_icon--arrow"><use href="images/shan_icons.svg#shan_icon_arrow"></use></svg>
+        </a>
+        <button class="shan_menu__item" id="shanLogout" type="button" style="width:100%;text-align:left;background:none;">
+          <svg class="shan_icon" style="color:#FF4D4F;"><use href="images/shan_icons.svg#shan_icon_logout"></use></svg>
+          退出登录
+        </button>
+      </section>
+
+      <div class="shan_footer-links">单海晟 · 24001010307 · 美团模仿与制作</div>
+    </main>
+
+    <nav class="shan_tabbar" aria-label="底部导航">
+      <a class="shan_tabbar__item" data-tab="home" href="index.html">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_home"></use></svg>
+        <span>首页</span>
+      </a>
+      <a class="shan_tabbar__item" data-tab="list" href="list.html">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_fastfood"></use></svg>
+        <span>分类</span>
+      </a>
+      <a class="shan_tabbar__item" data-tab="orders" href="orders.html">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_order"></use></svg>
+        <span>订单</span>
+      </a>
+      <a class="shan_tabbar__item" data-tab="profile" href="profile.html">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_mine"></use></svg>
+        <span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/shan_common.js"></script>
+  <script src="js/shan_profile.js"></script>
+</body>
+</html>

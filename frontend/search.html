@@ -1,0 +1,79 @@
+<!--
+  姓名：单海晟
+  学号：24001010307
+  时间：2026-12-03
+  大模型：DeepSeek-V4.1-Flash
+  说明：搜索页，支持关键词搜索、热门搜索与本地搜索历史。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>搜索 · 单海晟的美团</title>
+  <link rel="stylesheet" href="css/shan_style.css">
+</head>
+<body data-page="search">
+  <div class="shan_app">
+    <header class="shan_search-header">
+      <a class="shan_subheader__back" href="javascript:history.back()" aria-label="返回">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_back"></use></svg>
+      </a>
+      <form class="shan_searchbar" id="shanSearchForm">
+        <svg class="shan_icon shan_icon--18"><use href="images/shan_icons.svg#shan_icon_search"></use></svg>
+        <input type="search" id="shanSearchInput" placeholder="搜索商家、菜品" aria-label="搜索关键词">
+        <button class="shan_searchbar__btn" type="submit">搜索</button>
+      </form>
+    </header>
+
+    <main class="shan_page" style="padding-top:13px;">
+      <section id="shanKeywordPanel">
+        <p class="shan_section__title" style="font-size:14px;">热门搜索</p>
+        <div class="shan_keywords">
+          <button class="shan_keyword" type="button" data-shan-kw="汉堡">汉堡</button>
+          <button class="shan_keyword" type="button" data-shan-kw="奶茶">奶茶</button>
+          <button class="shan_keyword" type="button" data-shan-kw="火锅">火锅</button>
+          <button class="shan_keyword" type="button" data-shan-kw="拉面">拉面</button>
+          <button class="shan_keyword" type="button" data-shan-kw="烧烤">烧烤</button>
+          <button class="shan_keyword" type="button" data-shan-kw="咖啡">咖啡</button>
+        </div>
+
+        <div class="shan_section__head" style="margin-top:18px;">
+          <p class="shan_section__title" style="font-size:14px;">搜索历史</p>
+          <button class="shan_section__more" id="shanClearHistory" type="button">清空</button>
+        </div>
+        <div class="shan_keywords" id="shanHistoryBox"></div>
+      </section>
+
+      <section id="shanSearchResult" style="display:none;margin-top:6px;">
+        <p class="shan_section__title" style="font-size:14px;margin-bottom:10px;" id="shanResultTitle">搜索结果</p>
+        <div id="shanResultList"></div>
+      </section>
+
+      <div class="shan_footer-links">单海晟 · 24001010307 · 美团模仿与制作</div>
+    </main>
+
+    <nav class="shan_tabbar" aria-label="底部导航">
+      <a class="shan_tabbar__item" data-tab="home" href="index.html">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_home"></use></svg>
+        <span>首页</span>
+      </a>
+      <a class="shan_tabbar__item" data-tab="list" href="list.html">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_fastfood"></use></svg>
+        <span>分类</span>
+      </a>
+      <a class="shan_tabbar__item" data-tab="orders" href="orders.html">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_order"></use></svg>
+        <span>订单</span>
+      </a>
+      <a class="shan_tabbar__item" data-tab="profile" href="profile.html">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_mine"></use></svg>
+        <span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/shan_common.js"></script>
+  <script src="js/shan_search.js"></script>
+</body>
+</html>

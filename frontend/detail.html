@@ -1,0 +1,115 @@
+<!--
+  姓名：单海晟
+  学号：24001010307
+  时间：2026-12-03
+  大模型：DeepSeek-V4.1-Flash
+  说明：商家详情页，通过 URL 参数 id 加载店铺信息、公告、菜品、评价与 AI 推荐。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>商家详情 · 单海晟的美团</title>
+  <link rel="stylesheet" href="css/shan_style.css">
+</head>
+<body data-page="detail">
+  <div class="shan_app">
+    <div class="shan_shop-hero">
+      <img id="shanShopCover" src="images/shan_shop_1.jpg" alt="商家封面">
+      <div class="shan_shop-hero__mask"></div>
+      <a class="shan_shop-hero__back" href="javascript:history.back()" aria-label="返回">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_back"></use></svg>
+      </a>
+      <h1 class="shan_shop-hero__name" id="shanShopName">加载中...</h1>
+    </div>
+
+    <main class="shan_page">
+      <section class="shan_shop-info">
+        <div class="shan_shop-info__row" id="shanShopMeta">
+          <span class="shan_shop-card__rating">
+            <svg class="shan_icon shan_icon--14"><use href="images/shan_icons.svg#shan_icon_star"></use></svg>
+            <span id="shanShopRating">--</span>
+          </span>
+          <span id="shanShopSales">月售 --</span>
+          <span id="shanShopTime">-- 分钟</span>
+          <span id="shanShopFee">配送费 --</span>
+          <span id="shanShopMin">起送 --</span>
+        </div>
+        <p class="shan_shop-info__notice" id="shanShopNotice">商家公告加载中...</p>
+        <div class="shan_shop-info__row" style="margin-top:8px;justify-content:space-between;">
+          <span id="shanShopAddress">地址加载中...</span>
+          <button class="shan_btn shan_btn--sm shan_btn--ghost" id="shanFavoriteBtn" type="button">
+            <svg class="shan_icon shan_icon--16"><use href="images/shan_icons.svg#shan_icon_favorite"></use></svg>
+            <span id="shanFavoriteText">收藏</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="shan_sticky-nav" id="shanStickyNav">
+        <div class="shan_dish-tabs">
+          <button class="shan_chip shan_chip--active" type="button" data-dish-tab="hot">热销</button>
+          <button class="shan_chip" type="button" data-dish-tab="all">全部菜品</button>
+          <button class="shan_chip" type="button" data-dish-tab="review">评价</button>
+        </div>
+      </section>
+
+      <section id="shanDishList" style="padding-bottom:8px;">
+        <div class="shan_skeleton">
+          <div class="shan_skeleton__line"></div>
+          <div class="shan_skeleton__line shan_skeleton__line--short"></div>
+        </div>
+      </section>
+
+      <section id="shanReviewPanel" style="display:none;">
+        <div class="shan_card">
+          <p class="shan_card__title">评价摘要</p>
+          <div class="shan_summary-row"><span>综合评分</span><span class="shan_price">4.9 分</span></div>
+          <div class="shan_summary-row"><span>好评率</span><span class="shan_price">98%</span></div>
+          <div class="shan_summary-row"><span>配送满意度</span><span>骑手准时、包装完好</span></div>
+          <p style="margin-top:10px;font-size:13px;color:#7A7A7A;">“味道很好，分量足，下次还会回购。” —— 匿名用户</p>
+        </div>
+      </section>
+
+      <section class="shan_ai" id="shanAiPanel">
+        <div class="shan_ai__head">
+          <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_ai"></use></svg>
+          AI 点餐助手
+        </div>
+        <p class="shan_ai__desc">描述口味与预算，AI 会从本店菜单中为你推荐。</p>
+        <form class="shan_ai__form" id="shanAiForm">
+          <input class="shan_ai__input" id="shanAiInput" type="text" placeholder="例如：不吃辣，预算 30 元" aria-label="口味偏好">
+          <button class="shan_ai__btn" type="submit">推荐</button>
+        </form>
+        <div class="shan_ai__loading" id="shanAiLoading">
+          <span class="shan_dot-pulse"></span> AI 正在为你挑选菜品...
+        </div>
+        <div class="shan_ai__result" id="shanAiResult"></div>
+      </section>
+
+      <div class="shan_footer-links">
+        单海晟 · 24001010307 · 美团模仿与制作
+      </div>
+    </main>
+
+    <div class="shan_cartbar" id="shanCartBar" style="display:none;">
+      <a class="shan_cartbar__icon" href="cart.html" aria-label="购物车">
+        <svg class="shan_icon shan_icon--28"><use href="images/shan_icons.svg#shan_icon_cart"></use></svg>
+        <i class="shan_cartbar__count" data-shan-cart-count>0</i>
+      </a>
+      <div>
+        <p class="shan_cartbar__price" id="shanCartTotal">￥0.00</p>
+        <p class="shan_cartbar__hint" id="shanCartHint">另需配送费</p>
+      </div>
+      <a class="shan_btn shan_btn--sm" href="cart.html" style="margin-left:auto;">去结算</a>
+    </div>
+
+    <a class="shan_backtop" href="javascript:void(0)" aria-label="返回顶部">
+      <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_back" style="transform:rotate(90deg);"></use></svg>
+    </a>
+  </div>
+
+  <script src="js/shan_common.js"></script>
+  <script src="js/shan_detail.js"></script>
+</body>
+</html>

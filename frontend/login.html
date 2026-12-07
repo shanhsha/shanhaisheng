@@ -1,0 +1,61 @@
+<!--
+  姓名：单海晟
+  学号：24001010307
+  时间：2026-12-03
+  大模型：DeepSeek-V4.1-Flash
+  说明：登录页，包含表单校验、登录接口调用与 token 保存。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>登录 · 单海晟的美团</title>
+  <link rel="stylesheet" href="css/shan_style.css">
+</head>
+<body data-page="login">
+  <div class="shan_app shan_app--plain">
+    <header class="shan_subheader">
+      <a class="shan_subheader__back" href="index.html" aria-label="返回首页">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_back"></use></svg>
+      </a>
+      <h1 class="shan_subheader__title">登录</h1>
+      <span style="width:32px;"></span>
+    </header>
+
+    <main class="shan_page" style="padding-top:16px;">
+      <form class="shan_form" id="shanLoginForm" novalidate>
+        <p class="shan_form__title">欢迎回来</p>
+        <p class="shan_form__subtitle">登录后即可收藏商家、下单与查看订单</p>
+
+        <div class="shan_field">
+          <label class="shan_field__label" for="shanLoginUsername">用户名</label>
+          <div class="shan_field__control">
+            <svg class="shan_icon shan_icon--18" style="color:#B0B0B0;"><use href="images/shan_icons.svg#shan_icon_user"></use></svg>
+            <input id="shanLoginUsername" type="text" autocomplete="username" placeholder="请输入用户名">
+          </div>
+          <p class="shan_field__error" id="shanLoginUsernameError"></p>
+        </div>
+
+        <div class="shan_field">
+          <label class="shan_field__label" for="shanLoginPassword">密码</label>
+          <div class="shan_field__control">
+            <svg class="shan_icon shan_icon--18" style="color:#B0B0B0;"><use href="images/shan_icons.svg#shan_icon_bag"></use></svg>
+            <input id="shanLoginPassword" type="password" autocomplete="current-password" placeholder="请输入密码">
+          </div>
+          <p class="shan_field__error" id="shanLoginPasswordError"></p>
+        </div>
+
+        <button class="shan_btn shan_btn--block" type="submit" style="margin-top:18px;">登录</button>
+        <p class="shan_form__foot">还没有账号？<a href="register.html">立即注册</a></p>
+        <p style="margin-top:12px;font-size:12px;color:#9A9A9A;text-align:center;">测试账号：shanhs / 123456</p>
+      </form>
+
+      <div class="shan_footer-links">单海晟 · 24001010307 · 美团模仿与制作</div>
+    </main>
+  </div>
+
+  <script src="js/shan_common.js"></script>
+  <script src="js/shan_auth.js"></script>
+</body>
+</html>

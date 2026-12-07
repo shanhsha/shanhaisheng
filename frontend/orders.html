@@ -1,0 +1,72 @@
+<!--
+  姓名：单海晟
+  学号：24001010307
+  时间：2026-12-03
+  大模型：DeepSeek-V4.1-Flash
+  说明：我的订单页，支持状态筛选与订单详情弹层。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>我的订单 · 单海晟的美团</title>
+  <link rel="stylesheet" href="css/shan_style.css">
+</head>
+<body data-page="orders">
+  <div class="shan_app">
+    <header class="shan_subheader">
+      <a class="shan_subheader__back" href="index.html" aria-label="返回首页">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_back"></use></svg>
+      </a>
+      <h1 class="shan_subheader__title">我的订单</h1>
+      <span style="width:32px;"></span>
+    </header>
+
+    <div class="shan_filter" id="shanOrderFilter">
+      <button class="shan_chip shan_chip--active" type="button" data-status="">全部</button>
+      <button class="shan_chip" type="button" data-status="pending">待接单</button>
+      <button class="shan_chip" type="button" data-status="preparing">备餐中</button>
+      <button class="shan_chip" type="button" data-status="delivering">配送中</button>
+      <button class="shan_chip" type="button" data-status="completed">已完成</button>
+      <button class="shan_chip" type="button" data-status="cancelled">已取消</button>
+    </div>
+
+    <main class="shan_page" style="padding-top:12px;">
+      <div id="shanOrderList"></div>
+      <div class="shan_loading" id="shanOrderTip">加载中...</div>
+    </main>
+
+    <nav class="shan_tabbar" aria-label="底部导航">
+      <a class="shan_tabbar__item" data-tab="home" href="index.html">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_home"></use></svg>
+        <span>首页</span>
+      </a>
+      <a class="shan_tabbar__item" data-tab="list" href="list.html">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_fastfood"></use></svg>
+        <span>分类</span>
+      </a>
+      <a class="shan_tabbar__item" data-tab="orders" href="orders.html">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_order"></use></svg>
+        <span>订单</span>
+      </a>
+      <a class="shan_tabbar__item" data-tab="profile" href="profile.html">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_mine"></use></svg>
+        <span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <div class="shan_sheet" id="shanOrderSheet">
+    <div class="shan_sheet__mask" data-shan-close-sheet></div>
+    <div class="shan_sheet__panel">
+      <h2 class="shan_sheet__title">订单详情</h2>
+      <div id="shanOrderDetail"></div>
+      <button class="shan_btn shan_btn--block shan_btn--ghost" type="button" data-shan-close-sheet style="margin-top:14px;">关闭</button>
+    </div>
+  </div>
+
+  <script src="js/shan_common.js"></script>
+  <script src="js/shan_orders.js"></script>
+</body>
+</html>

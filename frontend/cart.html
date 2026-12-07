@@ -1,0 +1,86 @@
+<!--
+  姓名：单海晟
+  学号：24001010307
+  时间：2026-12-03
+  大模型：DeepSeek-V4.1-Flash
+  说明：购物车与确认订单页，支持数量增减、总价联动、地址填写与提交订单。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>购物车 · 单海晟的美团</title>
+  <link rel="stylesheet" href="css/shan_style.css">
+</head>
+<body data-page="cart">
+  <div class="shan_app">
+    <header class="shan_subheader">
+      <a class="shan_subheader__back" href="javascript:history.back()" aria-label="返回">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_back"></use></svg>
+      </a>
+      <h1 class="shan_subheader__title">购物车</h1>
+      <button class="shan_subheader__back" id="shanClearCart" type="button" aria-label="清空购物车">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_delete"></use></svg>
+      </button>
+    </header>
+
+    <main class="shan_page" style="padding-top:12px;">
+      <div id="shanCartEmpty" class="shan_empty" style="display:none;">
+        <div class="shan_empty__icon">
+          <svg class="shan_icon shan_icon--28"><use href="images/shan_icons.svg#shan_icon_cart"></use></svg>
+        </div>
+        购物车还是空的
+        <div style="margin-top:14px;"><a class="shan_btn shan_btn--sm" href="index.html">去逛逛</a></div>
+      </div>
+
+      <section id="shanCartContent">
+        <div class="shan_card" id="shanCartShopCard">
+          <p class="shan_card__title" id="shanCartShopName">商家</p>
+          <div id="shanCartItems"></div>
+          <a class="shan_section__more" href="javascript:history.back()" style="margin-top:6px;">继续加购
+            <svg class="shan_icon shan_icon--14"><use href="images/shan_icons.svg#shan_icon_arrow"></use></svg>
+          </a>
+        </div>
+
+        <div class="shan_card">
+          <p class="shan_card__title">收货地址</p>
+          <textarea id="shanAddress" rows="2" style="width:100%;padding:10px;border-radius:8px;background:#F7F8FA;font-size:13px;resize:none;" placeholder="请输入详细收货地址，例如：北京市海淀区中关村大街1号 3号楼 502"></textarea>
+        </div>
+
+        <div class="shan_card">
+          <div class="shan_summary-row"><span>商品小计</span><span id="shanGoodsTotal">￥0.00</span></div>
+          <div class="shan_summary-row"><span>配送费</span><span id="shanDeliveryFee">￥0.00</span></div>
+          <div class="shan_summary-row shan_summary-row--total"><span>合计</span><span id="shanPayTotal">￥0.00</span></div>
+          <button class="shan_btn shan_btn--block shan_btn--dark" id="shanSubmitOrder" type="button" style="margin-top:12px;">提交订单</button>
+          <p class="shan_form__foot" style="margin-top:10px;" id="shanCartTip">下单前请先登录</p>
+        </div>
+      </section>
+
+      <div class="shan_footer-links">单海晟 · 24001010307 · 美团模仿与制作</div>
+    </main>
+
+    <nav class="shan_tabbar" aria-label="底部导航">
+      <a class="shan_tabbar__item" data-tab="home" href="index.html">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_home"></use></svg>
+        <span>首页</span>
+      </a>
+      <a class="shan_tabbar__item" data-tab="list" href="list.html">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_fastfood"></use></svg>
+        <span>分类</span>
+      </a>
+      <a class="shan_tabbar__item" data-tab="orders" href="orders.html">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_order"></use></svg>
+        <span>订单</span>
+      </a>
+      <a class="shan_tabbar__item" data-tab="profile" href="profile.html">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_mine"></use></svg>
+        <span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/shan_common.js"></script>
+  <script src="js/shan_cart.js"></script>
+</body>
+</html>
