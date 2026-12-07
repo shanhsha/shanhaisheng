@@ -146,3 +146,27 @@
 ```
 
 产出：全链路自测、资源自查、Git 分功能提交与发布准备。
+
+---
+
+## 2026-12-07 13:45 | DeepSeek-V4.1-Flash
+
+提示词全文：
+
+```text
+更新readme，做一个启动项目的文件
+```
+
+产出：新增一键启动脚本 start_project.bat（检查 Node.js、启动 MySQL84、安装依赖、启动服务并自动打开首页），更新 README 的目录结构与运行说明。
+
+---
+
+## 2026-12-07 14:10 | DeepSeek-V4.1-Flash
+
+提示词全文：
+
+```text
+我想在github中有一个链接直接打开这个项目我应该怎么做
+```
+
+产出：说明 GitHub Pages 无法运行 Node/MySQL，改为 Render + 云 MySQL 部署方案；后端支持 PORT/DB_PORT/DB_SSL 环境变量，补齐 package.json 依赖，新增 render.yaml 与 README 在线部署章节。

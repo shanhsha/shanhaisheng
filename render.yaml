@@ -1,0 +1,35 @@
+# 姓名：单海晟
+# 学号：24001010307
+# 时间：2026-12-07
+# 大模型：DeepSeek-V4.1-Flash
+# 说明：Render 蓝图配置，一键部署后端并托管前端静态页面；数据库凭据在 Render 控制台填写。
+
+services:
+  - type: web
+    name: shanhaisheng-meituan
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    plan: free
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_SSL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_BASE_URL
+        value: https://api.siliconflow.cn/v1/chat/completions
+      - key: AI_MODEL
+        value: deepseek-ai/DeepSeek-V4.1-Flash

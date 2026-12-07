@@ -30,7 +30,9 @@
 .
 ├── AGENTS.md                    # 项目开发规则
 ├── readme.md                    # 项目说明
-├── start_backend.bat            # Windows 一键启动后端
+├── start_project.bat            # Windows 一键启动项目（推荐）
+├── start_backend.bat            # Windows 仅启动后端
+├── render.yaml                  # Render 在线部署蓝图
 ├── shanhaisheng_prompt.md       # AI 开发指令记录（追加写入）
 ├── frontend/                    # 前端（由 express.static 托管）
 │   ├── index.html               # 首页
@@ -70,13 +72,9 @@
 
 ## 本地运行
 
-1. 启动 MySQL 服务（Windows）：
+### 前置配置：backend/.env
 
-```powershell
-Start-Service MySQL84
-```
-
-2. 在 `backend/.env` 配置数据库与密钥（参考 `backend/.env.example` 中的变量名）：
+参考 `backend/.env.example`，在 `backend/.env` 中填写数据库与密钥（该文件已被 `.gitignore` 忽略）：
 
 ```
 DB_USER=root
@@ -89,7 +87,26 @@ AI_BASE_URL=https://api.siliconflow.cn/v1/chat/completions
 AI_MODEL=deepseek-ai/DeepSeek-V4.1-Flash
 ```
 
-3. 安装依赖并重建数据库：
+### 方式一：一键启动（推荐）
+
+双击项目根目录的 [`start_project.bat`](start_project.bat)，脚本会自动完成：
+
+1. 检查 Node.js 环境；
+2. 检测并启动 `MySQL84` 服务（未启动时尝试自动启动，建议以管理员身份运行）；
+3. 首次运行时自动安装 `backend` 依赖（使用 npmmirror 镜像）；
+4. 启动后端服务并自动打开 http://localhost:9307/index.html。
+
+若 9307 端口已有服务在运行，脚本会直接打开首页，不会重复启动。
+
+### 方式二：手动启动
+
+1. 启动 MySQL 服务（Windows）：
+
+```powershell
+Start-Service MySQL84
+```
+
+2. 安装依赖并重建数据库：
 
 ```bash
 cd backend
@@ -97,20 +114,67 @@ npm install
 node scripts/shan_init_db.js
 ```
 
-4. 启动服务：
+3. 启动服务：
 
 ```bash
 npm start
 ```
 
-也可以直接双击项目根目录的 `start_backend.bat`（Windows）。
+也可以直接双击项目根目录的 `start_backend.bat`（仅启动后端，不启动 MySQL、不自动打开浏览器）。
 
-5. 访问地址：
+4. 访问地址：
 
 - 前台首页：http://localhost:9307/index.html
 - 后台登录：http://localhost:9307/admin/login.html
 - 数据库连接测试：http://localhost:9307/database.html
 - 健康检查：http://localhost:9307/api/health
+
+## 在线部署（GitHub 链接直接打开项目）
+
+> GitHub Pages 只能托管静态文件，无法运行 Node.js 与 MySQL，因此本项目不使用 GitHub Pages，而是把后端（同时托管前端）部署到 **Render**，数据库使用 **云 MySQL**。部署完成后即可用一个公网链接打开完整项目。
+
+### 1. 推送代码到 GitHub
+
+```bash
+git add -A
+git commit -m "release: 部署准备"
+git push -u origin master
+```
+
+仓库地址：https://github.com/shanhsha/shanhaisheng
+
+### 2. 准备云数据库（以 TiDB Cloud Serverless 为例，免费）
+
+1. 注册并登录 https://tidbcloud.com ，创建一个 Serverless 集群；
+2. 在集群 Connect 面板获取 `Host`、`Port`（4000）、`User`、`Password`；
+3. 初始化表结构与测试数据（二选一）：
+   - 本地执行（环境变量优先级高于 `.env`，不会改动本地配置）：
+
+```powershell
+cd backend
+$env:DB_HOST="gateway01.xxx.prod.aws.tidbcloud.com"
+$env:DB_PORT="4000"
+$env:DB_USER="xxxx.root"
+$env:DB_PASSWORD="你的密码"
+$env:DB_NAME="shan_portfolio"
+$env:DB_SSL="true"
+node scripts/shan_init_db.js
+```
+
+   - 或在 TiDB 控制台 SQL Editor 中依次执行 `backend/shan_database.md` 中的 SQL。
+
+也可替换为 Aiven、Railway 等其它云 MySQL，需要 TLS 时设置 `DB_SSL=true`。
+
+### 3. 部署到 Render
+
+1. 用 GitHub 账号登录 https://render.com ；
+2. 选择 **New + → Blueprint**，选中本仓库，Render 会自动读取根目录的 [`render.yaml`](render.yaml)；
+3. 按提示填写环境变量：`DB_HOST`、`DB_PORT`、`DB_USER`、`DB_PASSWORD`、`DB_NAME`、`DB_SSL`、`AI_API_KEY`；
+4. 点击 Deploy，等待构建完成，得到形如 `https://shanhaisheng-meituan.onrender.com` 的地址；
+5. 在线访问：`https://你的地址/index.html`，后台：`https://你的地址/admin/login.html`。
+
+说明：Render 免费实例 15 分钟无访问会休眠，首次打开约需 30–60 秒；`JWT_SECRET` 由 Render 自动生成。
+数据库连接参数变化时，只需在 Render 控制台的 Environment 中修改并重新部署，无需改动代码。
 
 ## 测试账号
 
@@ -159,4 +223,5 @@ npm start
 ## 发布
 
 - GitHub：https://github.com/shanhsha/shanhaisheng.git
+- 在线地址：部署完成后填写（见「在线部署」章节，形如 `https://shanhaisheng-meituan.onrender.com/index.html`）
 - 提交包不包含 `node_modules` 与 `.env`，克隆后按「本地运行」步骤即可启动。

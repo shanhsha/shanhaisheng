@@ -24,11 +24,13 @@ async function shan_main() {
 
   const shan_connection = await mysql.createConnection({
     host: process.env.DB_HOST || 'localhost',
+    port: Number(process.env.DB_PORT) || 3306,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     charset: 'utf8mb4',
     multipleStatements: true,
-    allowPublicKeyRetrieval: true
+    allowPublicKeyRetrieval: true,
+    ssl: String(process.env.DB_SSL || '').toLowerCase() === 'true' ? { minVersion: 'TLSv1.2' } : undefined
   });
 
   try {
