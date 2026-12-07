@@ -6,7 +6,7 @@
 - 项目类别：模仿类（美团外卖 H5）
 - 技术栈：原生 HTML5 / CSS3 / JavaScript（ES6+）+ Node.js / Express + MySQL
 - 发布仓库：https://github.com/shanhsha/shanhaisheng.git
-- 本地访问：http://localhost:9307/index.html
+- 本地访问：http://localhost:9307/intro.html（导览页）/ index.html（前台首页）
 
 ## 项目简介
 
@@ -101,7 +101,7 @@ AI_MODEL=deepseek-ai/DeepSeek-V4.1-Flash
 1. 检查 Node.js 环境；
 2. 检测并启动 `MySQL84` 服务（未启动时尝试自动启动，建议以管理员身份运行）；
 3. 首次运行时自动安装 `backend` 依赖（使用 npmmirror 镜像）；
-4. 启动后端服务，待健康检查通过后自动打开 http://localhost:9307/index.html。
+4. 启动后端服务，待健康检查通过后自动打开导览页 http://localhost:9307/intro.html（由此进入前台或后台）。
 
 若 9307 端口已有服务在运行，脚本会直接打开首页，不会重复启动。
 

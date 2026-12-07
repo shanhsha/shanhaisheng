@@ -2,7 +2,7 @@
 # 学号：24001010307
 # 时间：2026-12-07
 # 大模型：DeepSeek-V4.1-Flash
-# 说明：一键启动脚本：检查 Node.js、启动 MySQL84、安装依赖、启动后端，健康检查通过后自动打开首页。
+# 说明：一键启动脚本：检查 Node.js、启动 MySQL84、安装依赖、启动后端，健康检查通过后自动打开项目导览页。
 
 $ErrorActionPreference = 'Continue'
 Set-Location -Path $PSScriptRoot
@@ -66,8 +66,8 @@ function Test-ShanHealth {
 }
 
 if (Test-ShanHealth) {
-  Write-Host '[4/4] 服务已在运行，正在打开前台首页...'
-  Start-Process 'http://localhost:9307/index.html'
+  Write-Host '[4/4] 服务已在运行，正在打开项目导览页...'
+  Start-Process 'http://localhost:9307/intro.html'
   Start-Sleep -Seconds 1
   exit 0
 }
@@ -82,14 +82,14 @@ if ($shanOccupied) {
 Write-Host '[4/4] 正在启动后端服务：http://localhost:9307'
 Write-Host '      前台：http://localhost:9307/index.html'
 Write-Host '      后台：http://localhost:9307/admin/login.html'
-Write-Host '      服务就绪后会自动打开首页；关闭本窗口或按 Ctrl+C 可停止服务。'
+Write-Host '      服务就绪后会自动打开项目导览页；关闭本窗口或按 Ctrl+C 可停止服务。'
 Write-Host ''
 
 $shanWatcher = Start-Job -ScriptBlock {
   for ($i = 0; $i -lt 60; $i++) {
     try {
       Invoke-WebRequest -Uri 'http://localhost:9307/api/health' -UseBasicParsing -TimeoutSec 2 | Out-Null
-      Start-Process 'http://localhost:9307/index.html'
+      Start-Process 'http://localhost:9307/intro.html'
       return
     } catch {
       Start-Sleep -Milliseconds 500
