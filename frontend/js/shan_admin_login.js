@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 姓名：单海晟
  * 学号：24001010307
  * 时间：2026-12-03
@@ -37,8 +37,8 @@ document.getElementById('shanAdminLoginForm').addEventListener('submit', functio
       if (!shan_result.data.user || shan_result.data.user.role !== 'admin') {
         throw new Error('该账号不是管理员，无权进入后台');
       }
-      localStorage.setItem(SHAN_ADMIN_TOKEN_KEY, shan_result.data.token);
-      localStorage.setItem(SHAN_ADMIN_USER_KEY, JSON.stringify(shan_result.data.user));
+      localStorage.setItem(shan_adminTokenKey, shan_result.data.token);
+      localStorage.setItem(shan_adminUserKey, JSON.stringify(shan_result.data.user));
       shan_adminToast('登录成功，正在进入后台');
       setTimeout(function () {
         location.href = 'dashboard.html';

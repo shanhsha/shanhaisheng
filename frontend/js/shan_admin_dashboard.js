@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 姓名：单海晟
  * 学号：24001010307
  * 时间：2026-12-03
@@ -7,8 +7,8 @@
  */
 'use strict';
 
-var SHAN_CHART_COLORS = ['#FFD100', '#FF8A00', '#2F80ED', '#22B573', '#9B51E0', '#FF4D4F', '#00B8D9', '#B0B0B0'];
-var SHAN_STATUS_LABELS = {
+var shan_chartColors = ['#FFD100', '#FF8A00', '#2F80ED', '#22B573', '#9B51E0', '#FF4D4F', '#00B8D9', '#B0B0B0'];
+var shan_statusLabels = {
   pending: '待接单',
   preparing: '备餐中',
   delivering: '配送中',
@@ -99,7 +99,7 @@ function shan_drawDonutChart(shan_canvas, shan_rows) {
     shan_rows.forEach(function (shan_row, shan_i) {
       var shan_angle = (Number(shan_row.total) / shan_total) * Math.PI * 2 * shan_progress;
       shan_ctx.beginPath();
-      shan_ctx.strokeStyle = SHAN_CHART_COLORS[shan_i % SHAN_CHART_COLORS.length];
+      shan_ctx.strokeStyle = shan_chartColors[shan_i % shan_chartColors.length];
       shan_ctx.lineWidth = 26;
       shan_ctx.arc(shan_centerX, shan_centerY, shan_radius, shan_start, shan_start + shan_angle);
       shan_ctx.stroke();
@@ -208,8 +208,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
       document.getElementById('shanDonutLegend').innerHTML = shan_data.orderStatus.map(function (shan_row, shan_i) {
         return '<span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:' +
-          SHAN_CHART_COLORS[shan_i % SHAN_CHART_COLORS.length] + ';margin-right:4px;"></i>' +
-          (SHAN_STATUS_LABELS[shan_row.status] || shan_row.status) + ' ' + shan_row.total + '</span>';
+          shan_chartColors[shan_i % shan_chartColors.length] + ';margin-right:4px;"></i>' +
+          (shan_statusLabels[shan_row.status] || shan_row.status) + ' ' + shan_row.total + '</span>';
       }).join('');
     })
     .catch(function (shan_error) {

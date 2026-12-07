@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 姓名：单海晟
  * 学号：24001010307
  * 时间：2026-12-03
@@ -7,31 +7,31 @@
  */
 'use strict';
 
-var SHAN_TOKEN_KEY = 'shan_token';
-var SHAN_USER_KEY = 'shan_user';
-var SHAN_CART_KEY = 'shan_cart_v1';
+var shan_tokenKey = 'shan_token';
+var shan_userKey = 'shan_user';
+var shan_cartKey = 'shan_cart_v1';
 
 /* ------------------ 登录态 ------------------ */
 function shan_getToken() {
-  return localStorage.getItem(SHAN_TOKEN_KEY) || '';
+  return localStorage.getItem(shan_tokenKey) || '';
 }
 
 function shan_getUser() {
   try {
-    return JSON.parse(localStorage.getItem(SHAN_USER_KEY) || 'null');
+    return JSON.parse(localStorage.getItem(shan_userKey) || 'null');
   } catch (shanError) {
     return null;
   }
 }
 
 function shan_setAuth(shan_token, shan_user) {
-  localStorage.setItem(SHAN_TOKEN_KEY, shan_token);
-  localStorage.setItem(SHAN_USER_KEY, JSON.stringify(shan_user));
+  localStorage.setItem(shan_tokenKey, shan_token);
+  localStorage.setItem(shan_userKey, JSON.stringify(shan_user));
 }
 
 function shan_clearAuth() {
-  localStorage.removeItem(SHAN_TOKEN_KEY);
-  localStorage.removeItem(SHAN_USER_KEY);
+  localStorage.removeItem(shan_tokenKey);
+  localStorage.removeItem(shan_userKey);
 }
 
 function shan_isLogin() {
@@ -147,7 +147,7 @@ function shan_statusClass(shan_status) {
 /* ------------------ 购物车（localStorage） ------------------ */
 function shan_getCart() {
   try {
-    var shan_cart = JSON.parse(localStorage.getItem(SHAN_CART_KEY) || 'null');
+    var shan_cart = JSON.parse(localStorage.getItem(shan_cartKey) || 'null');
     if (!shan_cart || !Array.isArray(shan_cart.items)) {
       return { shopId: 0, shopName: '', deliveryFee: 0, minOrder: 0, items: [] };
     }
@@ -158,12 +158,12 @@ function shan_getCart() {
 }
 
 function shan_saveCart(shan_cart) {
-  localStorage.setItem(SHAN_CART_KEY, JSON.stringify(shan_cart));
+  localStorage.setItem(shan_cartKey, JSON.stringify(shan_cart));
   shan_refreshCartBadge();
 }
 
 function shan_clearCart() {
-  localStorage.removeItem(SHAN_CART_KEY);
+  localStorage.removeItem(shan_cartKey);
   shan_refreshCartBadge();
 }
 

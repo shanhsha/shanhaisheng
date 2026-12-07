@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 姓名：单海晟
  * 学号：24001010307
  * 时间：2026-12-03
@@ -7,9 +7,9 @@
  */
 'use strict';
 
-var SHAN_USERNAME_REG = /^[A-Za-z0-9_]{3,20}$/;
-var SHAN_PHONE_REG = /^1[3-9]\d{9}$/;
-var SHAN_PASSWORD_REG = /^[A-Za-z0-9_!@#$%^&*.]{6,20}$/;
+var shan_usernameReg = /^[A-Za-z0-9_]{3,20}$/;
+var shan_phoneReg = /^1[3-9]\d{9}$/;
+var shan_passwordReg = /^[A-Za-z0-9_!@#$%^&*.]{6,20}$/;
 
 function shan_setError(shan_id, shan_message) {
   var shan_el = document.getElementById(shan_id);
@@ -38,11 +38,11 @@ function shan_initLogin() {
     shan_setError('shanLoginUsernameError', '');
     shan_setError('shanLoginPasswordError', '');
 
-    if (!SHAN_USERNAME_REG.test(shan_username)) {
+    if (!shan_usernameReg.test(shan_username)) {
       shan_setError('shanLoginUsernameError', '用户名需为 3-20 位字母、数字或下划线');
       shan_valid = false;
     }
-    if (!SHAN_PASSWORD_REG.test(shan_password)) {
+    if (!shan_passwordReg.test(shan_password)) {
       shan_setError('shanLoginPasswordError', '密码需为 6-20 位字符');
       shan_valid = false;
     }
@@ -86,15 +86,15 @@ function shan_initRegister() {
       shan_setError(shan_id, '');
     });
 
-    if (!SHAN_USERNAME_REG.test(shan_username)) {
+    if (!shan_usernameReg.test(shan_username)) {
       shan_setError('shanRegUsernameError', '用户名需为 3-20 位字母、数字或下划线');
       shan_valid = false;
     }
-    if (!SHAN_PHONE_REG.test(shan_phone)) {
+    if (!shan_phoneReg.test(shan_phone)) {
       shan_setError('shanRegPhoneError', '请输入正确的 11 位手机号');
       shan_valid = false;
     }
-    if (!SHAN_PASSWORD_REG.test(shan_password)) {
+    if (!shan_passwordReg.test(shan_password)) {
       shan_setError('shanRegPasswordError', '密码需为 6-20 位字母、数字或符号');
       shan_valid = false;
     }

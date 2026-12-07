@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 姓名：单海晟
  * 学号：24001010307
  * 时间：2026-12-03
@@ -7,11 +7,11 @@
  */
 'use strict';
 
-var SHAN_HISTORY_KEY = 'shan_search_history';
+var shan_historyKey = 'shan_search_history';
 
 function shan_getHistory() {
   try {
-    return JSON.parse(localStorage.getItem(SHAN_HISTORY_KEY) || '[]');
+    return JSON.parse(localStorage.getItem(shan_historyKey) || '[]');
   } catch (shanError) {
     return [];
   }
@@ -35,7 +35,7 @@ function shan_pushHistory(shan_kw) {
     return shan_item !== shan_kw;
   });
   shan_rows.unshift(shan_kw);
-  localStorage.setItem(SHAN_HISTORY_KEY, JSON.stringify(shan_rows.slice(0, 8)));
+  localStorage.setItem(shan_historyKey, JSON.stringify(shan_rows.slice(0, 8)));
   shan_renderHistory();
 }
 
@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   document.getElementById('shanClearHistory').addEventListener('click', function () {
-    localStorage.removeItem(SHAN_HISTORY_KEY);
+    localStorage.removeItem(shan_historyKey);
     shan_renderHistory();
     shan_toast('已清空搜索历史');
   });
