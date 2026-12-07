@@ -1,0 +1,42 @@
+<!--
+  姓名：单海晟
+  学号：24001010307
+  时间：2026-12-03
+  大模型：DeepSeek-V4.1-Flash
+  说明：后台登录页，登录成功后校验管理员角色并进入仪表盘。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台登录 · 单海晟的美团</title>
+  <link rel="stylesheet" href="../css/shan_admin.css">
+</head>
+<body>
+  <div class="shan_login">
+    <form class="shan_login__card" id="shanAdminLoginForm" novalidate>
+      <p class="shan_login__title">美团后台管理</p>
+      <p class="shan_login__subtitle">单海晟 · 24001010307 · 仅管理员可登录</p>
+
+      <div class="shan_login__field">
+        <label for="shanAdminUsername">管理员账号</label>
+        <input id="shanAdminUsername" type="text" autocomplete="username" placeholder="请输入管理员账号">
+      </div>
+
+      <div class="shan_login__field">
+        <label for="shanAdminPassword">密码</label>
+        <input id="shanAdminPassword" type="password" autocomplete="current-password" placeholder="请输入密码">
+      </div>
+
+      <p class="shan_login__error" id="shanAdminLoginError"></p>
+      <button class="shan_login__btn" type="submit">登录后台</button>
+      <p class="shan_login__foot">测试管理员：admin / admin123</p>
+      <p class="shan_login__foot"><a href="../index.html">返回前台首页</a></p>
+    </form>
+  </div>
+
+  <script src="../js/shan_admin_common.js"></script>
+  <script src="../js/shan_admin_login.js"></script>
+</body>
+</html>

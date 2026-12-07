@@ -1,0 +1,130 @@
+<!--
+  姓名：单海晟
+  学号：24001010307
+  时间：2026-12-03
+  大模型：DeepSeek-V4.1-Flash
+  说明：后台菜品管理页，支持按商家与名称搜索、分页与增删改查。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>菜品管理 · 美团后台</title>
+  <link rel="stylesheet" href="../css/shan_admin.css">
+</head>
+<body data-admin-page="dishes">
+  <div class="shan_admin">
+    <aside class="shan_admin__sidebar">
+      <div class="shan_admin__logo">
+        <svg width="20" height="20"><use href="../images/shan_icons.svg#shan_icon_shop"></use></svg>
+        <span>美团后台</span>
+      </div>
+      <nav class="shan_admin__nav">
+        <a class="shan_admin__nav-item" data-nav="dashboard" href="dashboard.html">
+          <svg width="18" height="18"><use href="../images/shan_icons.svg#shan_icon_chart"></use></svg><span>仪表盘</span>
+        </a>
+        <a class="shan_admin__nav-item" data-nav="shops" href="shops.html">
+          <svg width="18" height="18"><use href="../images/shan_icons.svg#shan_icon_shop"></use></svg><span>商家管理</span>
+        </a>
+        <a class="shan_admin__nav-item" data-nav="dishes" href="dishes.html">
+          <svg width="18" height="18"><use href="../images/shan_icons.svg#shan_icon_fastfood"></use></svg><span>菜品管理</span>
+        </a>
+        <a class="shan_admin__nav-item" data-nav="users" href="users.html">
+          <svg width="18" height="18"><use href="../images/shan_icons.svg#shan_icon_user"></use></svg><span>用户管理</span>
+        </a>
+        <a class="shan_admin__nav-item" href="../index.html">
+          <svg width="18" height="18"><use href="../images/shan_icons.svg#shan_icon_home"></use></svg><span>返回前台</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="shan_admin__main">
+      <header class="shan_admin__header">
+        <div>
+          <h1 class="shan_admin__title">菜品管理</h1>
+          <p class="shan_admin__subtitle">共 <span id="shanDishTotal">0</span> 道菜品</p>
+        </div>
+        <div class="shan_admin__user">
+          <span>管理员：<b data-shan-admin-name>admin</b></span>
+          <button class="shan_admin__btn shan_admin__btn--ghost shan_admin__btn--sm" id="shanAdminLogout" type="button">退出登录</button>
+        </div>
+      </header>
+
+      <section class="shan_admin__card">
+        <div class="shan_admin__toolbar">
+          <input class="shan_admin__input" id="shanDishKeyword" type="search" placeholder="搜索菜品名称">
+          <select class="shan_admin__select" id="shanDishShopFilter">
+            <option value="0">全部商家</option>
+          </select>
+          <button class="shan_admin__btn shan_admin__btn--ghost" id="shanDishSearch" type="button">搜索</button>
+          <button class="shan_admin__btn" id="shanDishCreate" type="button">+ 新增菜品</button>
+        </div>
+        <div class="shan_admin__table-wrap">
+          <table class="shan_admin__table">
+            <thead>
+              <tr><th>ID</th><th>图片</th><th>菜品名称</th><th>所属商家</th><th>价格</th><th>销量</th><th>状态</th><th>操作</th></tr>
+            </thead>
+            <tbody id="shanDishTableBody"></tbody>
+          </table>
+        </div>
+        <div class="shan_admin__pager" id="shanDishPager"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="shan_modal" id="shanDishModal">
+    <div class="shan_modal__mask" data-shan-close-modal></div>
+    <div class="shan_modal__panel">
+      <h2 class="shan_modal__title" id="shanDishModalTitle">新增菜品</h2>
+      <form id="shanDishForm" novalidate>
+        <input type="hidden" id="shanDishId">
+        <div class="shan_form-row">
+          <div class="shan_form-item">
+            <label for="shanDishName">菜品名称</label>
+            <input id="shanDishName" type="text" placeholder="例如：巨无霸汉堡">
+          </div>
+          <div class="shan_form-item">
+            <label for="shanDishShop">所属商家</label>
+            <select id="shanDishShop"></select>
+          </div>
+        </div>
+        <div class="shan_form-item">
+          <label for="shanDishImage">图片地址</label>
+          <input id="shanDishImage" type="text" placeholder="/images/shan_dish_burger.jpg">
+        </div>
+        <div class="shan_form-row">
+          <div class="shan_form-item">
+            <label for="shanDishPrice">价格（元）</label>
+            <input id="shanDishPrice" type="number" step="0.01" min="0.01" placeholder="24">
+          </div>
+          <div class="shan_form-item">
+            <label for="shanDishSales">销量</label>
+            <input id="shanDishSales" type="number" min="0" placeholder="100">
+          </div>
+        </div>
+        <div class="shan_form-row">
+          <div class="shan_form-item">
+            <label for="shanDishStatus">上架状态</label>
+            <select id="shanDishStatus">
+              <option value="1">已上架</option>
+              <option value="0">已下架</option>
+            </select>
+          </div>
+        </div>
+        <div class="shan_form-item">
+          <label for="shanDishDesc">菜品描述</label>
+          <textarea id="shanDishDesc" placeholder="双层牛肉饼搭配生菜与特制酱料"></textarea>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;">
+          <button class="shan_admin__btn shan_admin__btn--ghost" type="button" data-shan-close-modal>取消</button>
+          <button class="shan_admin__btn" type="submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/shan_admin_common.js"></script>
+  <script src="../js/shan_admin_dishes.js"></script>
+</body>
+</html>

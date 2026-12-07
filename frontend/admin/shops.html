@@ -1,0 +1,147 @@
+<!--
+  姓名：单海晟
+  学号：24001010307
+  时间：2026-12-03
+  大模型：DeepSeek-V4.1-Flash
+  说明：后台商家管理页，支持列表、搜索、分页、新增、编辑与删除。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商家管理 · 美团后台</title>
+  <link rel="stylesheet" href="../css/shan_admin.css">
+</head>
+<body data-admin-page="shops">
+  <div class="shan_admin">
+    <aside class="shan_admin__sidebar">
+      <div class="shan_admin__logo">
+        <svg width="20" height="20"><use href="../images/shan_icons.svg#shan_icon_shop"></use></svg>
+        <span>美团后台</span>
+      </div>
+      <nav class="shan_admin__nav">
+        <a class="shan_admin__nav-item" data-nav="dashboard" href="dashboard.html">
+          <svg width="18" height="18"><use href="../images/shan_icons.svg#shan_icon_chart"></use></svg><span>仪表盘</span>
+        </a>
+        <a class="shan_admin__nav-item" data-nav="shops" href="shops.html">
+          <svg width="18" height="18"><use href="../images/shan_icons.svg#shan_icon_shop"></use></svg><span>商家管理</span>
+        </a>
+        <a class="shan_admin__nav-item" data-nav="dishes" href="dishes.html">
+          <svg width="18" height="18"><use href="../images/shan_icons.svg#shan_icon_fastfood"></use></svg><span>菜品管理</span>
+        </a>
+        <a class="shan_admin__nav-item" data-nav="users" href="users.html">
+          <svg width="18" height="18"><use href="../images/shan_icons.svg#shan_icon_user"></use></svg><span>用户管理</span>
+        </a>
+        <a class="shan_admin__nav-item" href="../index.html">
+          <svg width="18" height="18"><use href="../images/shan_icons.svg#shan_icon_home"></use></svg><span>返回前台</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="shan_admin__main">
+      <header class="shan_admin__header">
+        <div>
+          <h1 class="shan_admin__title">商家管理</h1>
+          <p class="shan_admin__subtitle">共 <span id="shanShopTotal">0</span> 家商家</p>
+        </div>
+        <div class="shan_admin__user">
+          <span>管理员：<b data-shan-admin-name>admin</b></span>
+          <button class="shan_admin__btn shan_admin__btn--ghost shan_admin__btn--sm" id="shanAdminLogout" type="button">退出登录</button>
+        </div>
+      </header>
+
+      <section class="shan_admin__card">
+        <div class="shan_admin__toolbar">
+          <input class="shan_admin__input" id="shanShopKeyword" type="search" placeholder="搜索商家名称或地址">
+          <button class="shan_admin__btn shan_admin__btn--ghost" id="shanShopSearch" type="button">搜索</button>
+          <button class="shan_admin__btn" id="shanShopCreate" type="button">+ 新增商家</button>
+        </div>
+        <div class="shan_admin__table-wrap">
+          <table class="shan_admin__table">
+            <thead>
+              <tr>
+                <th>ID</th><th>封面</th><th>商家名称</th><th>分类</th><th>评分</th><th>月售</th><th>配送</th><th>起送</th><th>状态</th><th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="shanShopTableBody"></tbody>
+          </table>
+        </div>
+        <div class="shan_admin__pager" id="shanShopPager"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="shan_modal" id="shanShopModal">
+    <div class="shan_modal__mask" data-shan-close-modal></div>
+    <div class="shan_modal__panel">
+      <h2 class="shan_modal__title" id="shanShopModalTitle">新增商家</h2>
+      <form id="shanShopForm" novalidate>
+        <input type="hidden" id="shanShopId">
+        <div class="shan_form-row">
+          <div class="shan_form-item">
+            <label for="shanShopName">商家名称</label>
+            <input id="shanShopName" type="text" placeholder="例如：麦当劳（中关村店）">
+          </div>
+          <div class="shan_form-item">
+            <label for="shanShopCategory">所属分类</label>
+            <select id="shanShopCategory"></select>
+          </div>
+        </div>
+        <div class="shan_form-item">
+          <label for="shanShopImage">封面图片地址</label>
+          <input id="shanShopImage" type="text" placeholder="/images/shan_shop_1.jpg">
+        </div>
+        <div class="shan_form-row">
+          <div class="shan_form-item">
+            <label for="shanShopRating">评分（0-5）</label>
+            <input id="shanShopRating" type="number" step="0.1" min="0" max="5" placeholder="4.8">
+          </div>
+          <div class="shan_form-item">
+            <label for="shanShopSales">月售</label>
+            <input id="shanShopSales" type="number" min="0" placeholder="1000">
+          </div>
+        </div>
+        <div class="shan_form-row">
+          <div class="shan_form-item">
+            <label for="shanShopTime">配送时长（分钟）</label>
+            <input id="shanShopTime" type="number" min="1" placeholder="30">
+          </div>
+          <div class="shan_form-item">
+            <label for="shanShopFee">配送费（元）</label>
+            <input id="shanShopFee" type="number" step="0.01" min="0" placeholder="3">
+          </div>
+        </div>
+        <div class="shan_form-row">
+          <div class="shan_form-item">
+            <label for="shanShopMin">起送价（元）</label>
+            <input id="shanShopMin" type="number" step="0.01" min="0" placeholder="20">
+          </div>
+          <div class="shan_form-item">
+            <label for="shanShopStatus">营业状态</label>
+            <select id="shanShopStatus">
+              <option value="1">营业中</option>
+              <option value="0">休息中</option>
+            </select>
+          </div>
+        </div>
+        <div class="shan_form-item">
+          <label for="shanShopAddress">店铺地址</label>
+          <input id="shanShopAddress" type="text" placeholder="北京市海淀区中关村大街1号">
+        </div>
+        <div class="shan_form-item">
+          <label for="shanShopNotice">店铺公告</label>
+          <textarea id="shanShopNotice" placeholder="限时满减活动..."></textarea>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:6px;">
+          <button class="shan_admin__btn shan_admin__btn--ghost" type="button" data-shan-close-modal>取消</button>
+          <button class="shan_admin__btn" type="submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/shan_admin_common.js"></script>
+  <script src="../js/shan_admin_shops.js"></script>
+</body>
+</html>

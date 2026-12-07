@@ -1,0 +1,95 @@
+<!--
+  姓名：单海晟
+  学号：24001010307
+  时间：2026-12-03
+  大模型：DeepSeek-V4.1-Flash
+  说明：后台仪表盘，展示统计数据并使用原生 Canvas 绘制柱状图与环形图。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>仪表盘 · 美团后台</title>
+  <link rel="stylesheet" href="../css/shan_admin.css">
+</head>
+<body data-admin-page="dashboard">
+  <div class="shan_admin">
+    <aside class="shan_admin__sidebar">
+      <div class="shan_admin__logo">
+        <svg width="20" height="20" aria-hidden="true"><use href="../images/shan_icons.svg#shan_icon_shop"></use></svg>
+        <span>美团后台</span>
+      </div>
+      <nav class="shan_admin__nav">
+        <a class="shan_admin__nav-item" data-nav="dashboard" href="dashboard.html">
+          <svg width="18" height="18"><use href="../images/shan_icons.svg#shan_icon_chart"></use></svg><span>仪表盘</span>
+        </a>
+        <a class="shan_admin__nav-item" data-nav="shops" href="shops.html">
+          <svg width="18" height="18"><use href="../images/shan_icons.svg#shan_icon_shop"></use></svg><span>商家管理</span>
+        </a>
+        <a class="shan_admin__nav-item" data-nav="dishes" href="dishes.html">
+          <svg width="18" height="18"><use href="../images/shan_icons.svg#shan_icon_fastfood"></use></svg><span>菜品管理</span>
+        </a>
+        <a class="shan_admin__nav-item" data-nav="users" href="users.html">
+          <svg width="18" height="18"><use href="../images/shan_icons.svg#shan_icon_user"></use></svg><span>用户管理</span>
+        </a>
+        <a class="shan_admin__nav-item" href="../index.html">
+          <svg width="18" height="18"><use href="../images/shan_icons.svg#shan_icon_home"></use></svg><span>返回前台</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="shan_admin__main">
+      <header class="shan_admin__header">
+        <div>
+          <h1 class="shan_admin__title">数据仪表盘</h1>
+          <p class="shan_admin__subtitle">数据来自 /api/admin/stat/overview 实时统计</p>
+        </div>
+        <div class="shan_admin__user">
+          <span>管理员：<b data-shan-admin-name>admin</b></span>
+          <button class="shan_admin__btn shan_admin__btn--ghost shan_admin__btn--sm" id="shanAdminLogout" type="button">退出登录</button>
+        </div>
+      </header>
+
+      <section class="shan_admin__stats">
+        <div class="shan_admin__stat">
+          <p class="shan_admin__stat-label">用户总数</p>
+          <p class="shan_admin__stat-value" id="shanStatUsers">-</p>
+        </div>
+        <div class="shan_admin__stat">
+          <p class="shan_admin__stat-label">商家总数</p>
+          <p class="shan_admin__stat-value" id="shanStatShops">-</p>
+        </div>
+        <div class="shan_admin__stat">
+          <p class="shan_admin__stat-label">菜品总数</p>
+          <p class="shan_admin__stat-value" id="shanStatDishes">-</p>
+        </div>
+        <div class="shan_admin__stat">
+          <p class="shan_admin__stat-label">订单总数 / 交易额</p>
+          <p class="shan_admin__stat-value" id="shanStatOrders">-</p>
+        </div>
+      </section>
+
+      <section class="shan_admin__charts">
+        <div class="shan_admin__card">
+          <p class="shan_admin__chart-title">各分类商家数量</p>
+          <canvas id="shanBarChart" width="600" height="260"></canvas>
+        </div>
+        <div class="shan_admin__card">
+          <p class="shan_admin__chart-title">订单状态分布</p>
+          <canvas id="shanDonutChart" width="420" height="260"></canvas>
+          <div id="shanDonutLegend" style="margin-top:10px;font-size:12px;color:#7A7A7A;display:flex;flex-wrap:wrap;gap:10px;"></div>
+        </div>
+      </section>
+
+      <section class="shan_admin__card">
+        <p class="shan_admin__chart-title">近 7 天订单量</p>
+        <canvas id="shanLineChart" width="900" height="220"></canvas>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/shan_admin_common.js"></script>
+  <script src="../js/shan_admin_dashboard.js"></script>
+</body>
+</html>
