@@ -170,3 +170,39 @@
 ```
 
 产出：说明 GitHub Pages 无法运行 Node/MySQL，改为 Render + 云 MySQL 部署方案；后端支持 PORT/DB_PORT/DB_SSL 环境变量，补齐 package.json 依赖，新增 render.yaml 与 README 在线部署章节。
+
+---
+
+## 2026-12-07 14:25 | DeepSeek-V4.1-Flash
+
+提示词全文：
+
+```text
+按照这个里面的评分表都哪里有缺陷给我补全
+```
+
+产出：对照《高级网页设计 I 三级项目实验指导书》评分表逐项自查并补全：新增 docs/reference/ 美团首页与登录页参考截图、docs/shan_database_export.sql 数据库导出、README 参考还原说明/JS 与动画清单/技术亮点/创新性/提交物打包章节；详情页与个人中心改为语义化 header；AGENTS.md 补充代码风格约定。
+
+---
+
+## 2026-12-07 14:40 | DeepSeek-V4.1-Flash
+
+提示词全文：
+
+```text
+需要
+```
+
+产出：新增项目导览页 frontend/intro.html（项目概况、数据概览、功能亮点、技术栈、前台/后台入口），补充 shan_intro 系列样式与动画，并在首页页脚、README 与 AGENTS.md 中加入入口说明。
+
+---
+
+## 2026-12-07 15:00 | DeepSeek-V4.1-Flash
+
+提示词全文：
+
+```text
+立即：① 提交并推送本次全部改动；② 把 CSS 改名为`shanhaisheng.css` （全站替换引用）；③ 补一个后台注册页或写一份兼容性/接口测试记录。
+```
+
+产出：CSS 重命名为 shanhaisheng.css / shanhaisheng_admin.css 并全站替换引用；新增 docs/test_record.md（15 项接口测试、401 拦截、375/430/480 视口兼容性测试）；提交并推送全部改动到 GitHub。

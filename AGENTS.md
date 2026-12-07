@@ -8,6 +8,7 @@
 - 前台页面（9 个）：`index.html`、`list.html`、`detail.html`、`search.html`、`cart.html`、`orders.html`、`login.html`、`register.html`、`profile.html`
 - 后台页面（5 个）：`admin/login.html`、`admin/dashboard.html`、`admin/shops.html`、`admin/dishes.html`、`admin/users.html`
 - `database.html` 仅作为数据库连接测试工具，不计入前台页面数量，不放入前台导航
+- `intro.html` 为项目导览入口页，不直接进入外卖 App，不计入前台页面数量
 
 ## 视觉规范
 
@@ -43,6 +44,12 @@
   - 学号：24001010307
   - 时间：yyyy-mm-dd
   - 大模型：{本次使用的大模型名称}
+
+## 代码风格
+- 前端：2 空格缩进；字符串统一单引号；语句以分号结尾；脚本置于立即执行函数内并启用 `'use strict'`，避免全局变量。
+- CSS：采用 BEM 命名（块`__`元素`--`修饰），颜色、间距、圆角统一使用 `:root` 设计变量。
+- 后端：CommonJS 模块，2 空格缩进；异步逻辑使用 `async/await` + `try/catch`，统一通过 `shan_response` 工具返回。
+- 注释：每个文件头部保留统一注释块；关键业务逻辑用行内注释说明意图。
 
 ## 记录文件（一律追加写入，禁止覆盖已有内容）
 - `shanhaisheng_prompt.md`（项目根目录）：每次向 AI 发出开发指令后，追加记录：时间 | 提示词全文 | 大模型名称。

@@ -45,17 +45,23 @@
 │   ├── register.html            # 注册
 │   ├── profile.html             # 个人中心
 │   ├── database.html            # 数据库连接测试（后台调试工具）
+│   ├── intro.html               # 项目导览页（介绍与入口）
 │   ├── admin/                   # 后台页面
 │   │   ├── login.html
 │   │   ├── dashboard.html
 │   │   ├── shops.html
 │   │   ├── dishes.html
 │   │   └── users.html
-│   ├── css/shan_style.css       # 前台设计系统
-│   ├── css/shan_admin.css       # 后台设计系统
+│   ├── css/shanhaisheng.css     # 前台设计系统（姓名全拼命名）
+│   ├── css/shanhaisheng_admin.css # 后台设计系统
 │   ├── js/                      # 公共脚本与页面脚本
 │   ├── images/                  # 本地图片与 SVG 图标
 │   └── fonts/                   # 本地字体（预留）
+├── docs/                        # 交付文档与素材
+│   ├── screenshots/             # 项目运行截图
+│   ├── reference/               # 美团参考截图
+│   ├── test_record.md           # 接口与兼容性测试记录
+│   └── shan_database_export.sql # 数据库导出文件（mysqldump）
 └── backend/                     # 后端
     ├── server.js                # 服务入口，端口 9307
     ├── app.js                   # Express 装配与路由挂载
@@ -195,8 +201,56 @@ node scripts/shan_init_db.js
 | orders.html | 订单列表、状态筛选、订单详情弹层 |
 | login.html / register.html | 正则校验、错误提示、JWT 登录态 |
 | profile.html | 用户信息、订单入口、收藏列表、退出登录 |
+| intro.html | 项目导览：项目概况、功能亮点、技术栈、前台/后台入口（不计入前台 9 页） |
 | admin/dashboard.html | 统计卡片 + Canvas 柱状图/环形图/折线图 |
 | admin/shops.html 等 | 商家/菜品/用户列表、搜索、分页、新增、编辑、删除 |
+
+## 参考对象与页面还原说明
+
+- 还原路径：采用「高精度还原参考网站」路径，参考对象为 **美团外卖 H5**（移动端）。
+- 参考截图：见 `docs/reference/`，包括 `meituan_home.png`（首页：定位、搜索、分类金刚区、限时优惠、商家列表）与 `meituan_login.png`（登录页：手机号 + 短信验证码表单）。
+- 还原范围：首页的信息架构与视觉层级（顶部定位/搜索、分类金刚区、优惠位、商家卡片、底部导航）；其余页面按同一设计语言独立实现。
+- 差异说明：页面结构、样式与交互代码均为独立实现，图片、商家、菜品、订单均为本地测试数据，未复制参考站点的素材与代码。
+
+## 交互效果与动画清单
+
+### JavaScript 交互（8 个）
+
+| 效果 | 页面 | 触发方式 |
+| --- | --- | --- |
+| 轮播图 | index.html | 自动播放、手势滑动、点击指示点 |
+| tab 选项卡 | detail.html | 点击「热销 / 全部 / 评价」切换 |
+| 搜索过滤 | search.html、list.html | 输入关键词回车、点击热搜词 |
+| 滚动监听 | 全站 | scroll 事件：吸顶阴影、返回顶部 |
+| 本地存储 | search.html、cart.html、登录态 | localStorage 读写搜索历史、购物车、token |
+| 表单校验 | login.html、register.html、cart.html | submit / input 事件实时校验 |
+| 分页加载更多 | list.html | 点击「加载更多」按页请求 |
+| 数量加减联动 | detail.html、cart.html | 事件委托点击「+ / −」，总价实时计算 |
+
+### 动画（4 处，覆盖 canvas / transition / animation）
+
+| 动画 | 位置 | 实现与参数 |
+| --- | --- | --- |
+| 图表渐进绘制 | admin/dashboard.html | 原生 Canvas + requestAnimationFrame，缓动约 800ms |
+| 卡片/按钮过渡 | 全站 | CSS transition 0.2–0.3s ease，悬停与按下反馈 |
+| 轮播指示点呼吸 | index.html | CSS animation 1.5s infinite |
+| 加载动画 | 列表、详情、后台 | CSS animation 旋转与渐显 |
+
+## 技术亮点与扩展技术
+
+- 原生 Canvas 手写柱状图、环形图、折线图，动画与数据均来自统计接口，未引入 ECharts。
+- JWT + bcrypt 鉴权：token 有效期 7 天，管理接口做 role 双重校验，401 前端统一拦截并跳转登录。
+- AI 点餐助手：后端代理调用大模型，密钥仅存 `.env` 不下发前端；45 秒超时，失败自动降级为本地规则推荐，保证功能可用。
+- 本地 SVG 雪碧图图标系统（单文件、100+ 次引用），图片/图标/字体全部本地，无任何 CDN。
+- 移动端手势轮播、吸顶与返回顶部等原生交互；购物车单商家约束与起送价校验。
+- 一键启动脚本（自动检测 MySQL、安装依赖、打开浏览器）与 Render 云端部署支持。
+
+## 创新性与实用价值
+
+- 完整还原外卖核心业务闭环：定位 → 浏览/搜索 → 加购 → 结算下单 → 订单查询，功能可真实操作。
+- AI 点餐助手结合口味偏好与预算给出菜品建议，解决「选择困难」；接口不可用时自动降级，不中断点餐流程。
+- 购物车按商家隔离、起送价与配送费实时计算，贴近真实业务规则。
+- 后台仪表盘由真实订单/商家/分类数据驱动，可直接观察分类占比、订单状态分布与近 7 天订单趋势。
 
 ## 主要接口
 
@@ -225,3 +279,24 @@ node scripts/shan_init_db.js
 - GitHub：https://github.com/shanhsha/shanhaisheng.git
 - 在线地址：部署完成后填写（见「在线部署」章节，形如 `https://shanhaisheng-meituan.onrender.com/index.html`）
 - 提交包不包含 `node_modules` 与 `.env`，克隆后按「本地运行」步骤即可启动。
+
+## 提交物与打包
+
+| 提交物 | 位置 / 说明 |
+| --- | --- |
+| 源码包 | `git archive` 导出，仅含 Git 跟踪文件，不含 `node_modules`、`.env` 与课程文档 |
+| README / agents.md | 根目录 `readme.md`、`AGENTS.md` |
+| 提示词记录 | `shanhaisheng_prompt.md`（10 条以上，含时间、模型、提示词全文与产出；提交时可重命名为 `24001010307-单海晟-prompt.md`） |
+| 接口文档 | `backend/shan_interface.md`（29 个接口，含请求与响应示例；提交时可重命名为 `24001010307-单海晟-interface.md`） |
+| 数据库文档 | `backend/shan_database.md`（仅凭该文档可重建数据库；提交时可重命名为 `24001010307-单海晟-database.md`） |
+| 数据库导出 | `docs/shan_database_export.sql`（7 张表结构与全部测试数据） |
+| 运行截图 | `docs/screenshots/`（首页、商家列表、详情、搜索、购物车、登录、注册、订单、后台登录、后台仪表盘） |
+| 参考截图 | `docs/reference/`（美团外卖首页、登录页） |
+
+源码包打包命令（输出到上级目录，避免把无关文件打入包内）：
+
+```powershell
+git archive --format=zip -o "..\24001010307-单海晟.zip" HEAD
+```
+
+提交前将 `docs/shan_database_export.sql` 重命名为 `24001010307-单海晟.sql`；演示视频（MP4，1–3 分钟）与项目报告按附录 B 要求一并提交。
