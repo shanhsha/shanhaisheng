@@ -11,6 +11,7 @@ services:
     rootDir: backend
     buildCommand: npm install
     startCommand: node server.js
+    healthCheckPath: /api/health
     plan: free
     envVars:
       - key: DB_HOST
