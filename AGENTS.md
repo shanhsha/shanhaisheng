@@ -4,7 +4,7 @@
 
 - 项目名称：单海晟的美团模仿与制作
 - 学员：单海晟　学号：24001010307
-- 选题：模仿类（美团外卖 H5），移动端设计宽度 375–430，容器最大宽度 480
+- 选题：模仿类（美团外卖 H5），移动端设计宽度 375–430，页面全屏自适应
 - 前台页面（9 个）：`index.html`、`list.html`、`detail.html`、`search.html`、`cart.html`、`orders.html`、`login.html`、`register.html`、`profile.html`
 - 后台页面（6 个）：`admin/login.html`、`admin/register.html`、`admin/dashboard.html`、`admin/shops.html`、`admin/dishes.html`、`admin/users.html`
 - `database.html` 仅作为数据库连接测试工具，不计入前台页面数量，不放入前台导航
@@ -13,7 +13,7 @@
 ## 视觉规范
 
 - 主色：美团黄 `#FFD100`；深色 `#1F1F1F`；页面背景 `#F4F5F7`；卡片白色、圆角 12px
-- 间距：8 / 12 / 16px；移动端页面容器最大宽度 480px 并居中
+- 间距：8 / 12 / 16px；移动端页面宽度 100%，铺满视口
 - 图片、图标全部本地：`frontend/images/`；图标统一使用 `shan_icons.svg` 雪碧图
 - 禁止使用带文字的截图充当页面图片
 
