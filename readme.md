@@ -10,7 +10,7 @@
 
 ## 项目简介
 
-本项目以美团外卖 H5 为参考对象，完成一个移动端（设计宽度 375–430）外卖点餐网站：首页、商家列表、商家详情、搜索、购物车、订单、登录、注册、个人中心共 9 个前台页面，以及商家、菜品、用户管理与数据仪表盘共 5 个后台页面。前端全部使用原生技术实现，不引入任何第三方库、框架或 CDN；后端提供 29 个 RESTful 风格接口，数据来自 MySQL；并接入大模型实现「AI 点餐助手」。
+本项目以美团外卖 H5 为参考对象，完成一个移动端（设计宽度 375–430）外卖点餐网站：首页、商家列表、商家详情、搜索、购物车、订单、登录、注册、个人中心共 9 个前台页面，以及登录、管理员注册、数据仪表盘、商家管理、菜品管理、用户管理共 6 个后台页面。前端全部使用原生技术实现，不引入任何第三方库、框架或 CDN；后端提供 31 个 RESTful 风格接口，数据来自 MySQL；并接入大模型实现「AI 点餐助手」。
 
 ## 技术架构
 
@@ -49,6 +49,7 @@
 │   ├── intro.html               # 项目导览页（介绍与入口）
 │   ├── admin/                   # 后台页面
 │   │   ├── login.html
+│   │   ├── register.html
 │   │   ├── dashboard.html
 │   │   ├── shops.html
 │   │   ├── dishes.html
@@ -133,6 +134,7 @@ npm start
 
 - 前台首页：http://localhost:9307/index.html
 - 后台登录：http://localhost:9307/admin/login.html
+- 管理员注册：http://localhost:9307/admin/register.html（需邀请码，默认 `shan-admin-2026`）
 - 数据库连接测试：http://localhost:9307/database.html
 - 健康检查：http://localhost:9307/api/health
 
@@ -228,14 +230,16 @@ node scripts/shan_init_db.js
 | 分页加载更多 | list.html | 点击「加载更多」按页请求 |
 | 数量加减联动 | detail.html、cart.html | 事件委托点击「+ / −」，总价实时计算 |
 
-### 动画（4 处，覆盖 canvas / transition / animation）
+### 动画（6 处，覆盖 canvas / transition / animation）
 
-| 动画 | 位置 | 实现与参数 |
-| --- | --- | --- |
-| 图表渐进绘制 | admin/dashboard.html | 原生 Canvas + requestAnimationFrame，缓动约 800ms |
-| 卡片/按钮过渡 | 全站 | CSS transition 0.2–0.3s ease，悬停与按下反馈 |
-| 轮播指示点呼吸 | index.html | CSS animation 1.5s infinite |
-| 加载动画 | 列表、详情、后台 | CSS animation 旋转与渐显 |
+| 动画 | 位置 | 触发条件 | 时长 / 缓动 |
+| --- | --- | --- | --- |
+| 页面淡入 | 首页、导览页内容 | 页面加载完成 | 0.45–0.5s ease，延迟 0.08–0.12s |
+| 骨架屏脉冲 | 列表、详情加载态 | 数据请求未返回 | 1.3s ease 无限循环 |
+| Toast 提示 | 全站操作反馈 | 登录、加购、收藏后 | 0.25s ease |
+| 弹层滑入 | AI 点餐弹层、底部筛选面板 | 点击「小团」或筛选按钮 | 0.3s cubic-bezier(0.33, 1, 0.68, 1) |
+| 底栏凸起脉冲 | 首页底部「小团」按钮 | 常驻展示，点击反馈 | 0.9s ease-in-out 无限循环 |
+| 卡片悬浮 | 商家、菜品卡片 | 鼠标悬停或按下 | 0.15–0.3s ease |
 
 ## 技术亮点与扩展技术
 
@@ -288,10 +292,11 @@ node scripts/shan_init_db.js
 | 源码包 | `git archive` 导出，仅含 Git 跟踪文件，不含 `node_modules`、`.env` 与课程文档 |
 | README / agents.md | 根目录 `readme.md`、`AGENTS.md` |
 | 提示词记录 | `shanhaisheng_prompt.md`（10 条以上，含时间、模型、提示词全文与产出；提交时可重命名为 `24001010307-单海晟-prompt.md`） |
-| 接口文档 | `backend/shan_interface.md`（29 个接口，含请求与响应示例；提交时可重命名为 `24001010307-单海晟-interface.md`） |
+| 接口文档 | `backend/shan_interface.md`（31 个接口，含请求与响应示例；提交时可重命名为 `24001010307-单海晟-interface.md`） |
 | 数据库文档 | `backend/shan_database.md`（仅凭该文档可重建数据库；提交时可重命名为 `24001010307-单海晟-database.md`） |
 | 数据库导出 | `docs/shan_database_export.sql`（7 张表结构与全部测试数据） |
-| 运行截图 | `docs/screenshots/`（首页、商家列表、详情、搜索、购物车、登录、注册、订单、后台登录、后台仪表盘） |
+| 项目报告 | `docs/24001010307_report.doc`（含附录：JavaScript 效果与动画说明） |
+| 运行截图 | `docs/report_shots/`（22 张，含前台 9 页、AI 点餐、后台 5 页与佐证图） |
 | 参考截图 | `docs/reference/`（美团外卖首页、登录页） |
 
 源码包打包命令（输出到上级目录，避免把无关文件打入包内）：

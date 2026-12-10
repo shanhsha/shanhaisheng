@@ -68,6 +68,53 @@ async function shan_register(req, res, next) {
   }
 }
 
+async function shan_adminRegister(req, res, next) {
+  const shan_body = req.body || {};
+  const shan_username = String(shan_body.username || '').trim();
+  const shan_password = String(shan_body.password || '');
+  const shan_phone = String(shan_body.phone || '').trim();
+  const shan_code = String(shan_body.adminCode || '').trim();
+  const shan_expected = process.env.SHAN_ADMIN_CODE || 'shan-admin-2026';
+
+  if (shan_code !== shan_expected) {
+    shan_fail(res, 403, '管理员邀请码错误');
+    return;
+  }
+  if (!shan_usernameReg.test(shan_username)) {
+    shan_fail(res, 400, '用户名需为 3-20 位字母、数字或下划线');
+    return;
+  }
+  if (!shan_passwordReg.test(shan_password)) {
+    shan_fail(res, 400, '密码需为 6-20 位字母、数字或符号');
+    return;
+  }
+  if (!shan_phoneReg.test(shan_phone)) {
+    shan_fail(res, 400, '请输入正确的 11 位手机号');
+    return;
+  }
+
+  try {
+    const [shan_exists] = await shanPool.query('SELECT id FROM shan_users WHERE username = ?', [shan_username]);
+    if (shan_exists.length) {
+      shan_fail(res, 400, '用户名已被注册');
+      return;
+    }
+
+    const shan_hash = await bcrypt.hash(shan_password, 10);
+    const [shan_result] = await shanPool.query(
+      'INSERT INTO shan_users (username, password, phone, role, avatar) VALUES (?, ?, ?, ?, ?)',
+      [shan_username, shan_hash, shan_phone, 'admin', '']
+    );
+
+    const shan_user = { id: shan_result.insertId, username: shan_username, phone: shan_phone, role: 'admin', avatar: '' };
+    const shan_token = shan_signToken(shan_user);
+    console.log('[shan_auth] 管理员注册成功：', shan_username);
+    shan_ok(res, { token: shan_token, user: shan_user }, '管理员注册成功');
+  } catch (shanError) {
+    next(shanError);
+  }
+}
+
 async function shan_login(req, res, next) {
   const shan_body = req.body || {};
   const shan_username = String(shan_body.username || '').trim();
@@ -114,4 +161,4 @@ async function shan_me(req, res, next) {
   }
 }
 
-module.exports = { shan_register, shan_login, shan_me };
+module.exports = { shan_register, shan_adminRegister, shan_login, shan_me };

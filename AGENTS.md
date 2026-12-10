@@ -6,7 +6,7 @@
 - 学员：单海晟　学号：24001010307
 - 选题：模仿类（美团外卖 H5），移动端设计宽度 375–430，容器最大宽度 480
 - 前台页面（9 个）：`index.html`、`list.html`、`detail.html`、`search.html`、`cart.html`、`orders.html`、`login.html`、`register.html`、`profile.html`
-- 后台页面（5 个）：`admin/login.html`、`admin/dashboard.html`、`admin/shops.html`、`admin/dishes.html`、`admin/users.html`
+- 后台页面（6 个）：`admin/login.html`、`admin/register.html`、`admin/dashboard.html`、`admin/shops.html`、`admin/dishes.html`、`admin/users.html`
 - `database.html` 仅作为数据库连接测试工具，不计入前台页面数量，不放入前台导航
 - `intro.html` 为项目导览入口页，不直接进入外卖 App，不计入前台页面数量
 

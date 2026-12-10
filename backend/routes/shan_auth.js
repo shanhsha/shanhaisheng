@@ -14,6 +14,7 @@ const { shan_authRequired } = require('../middlewares/shan_auth');
 const shan_router = express.Router();
 
 shan_router.post('/auth/register', shan_authController.shan_register);
+shan_router.post('/auth/admin-register', shan_authController.shan_adminRegister);
 shan_router.post('/auth/login', shan_authController.shan_login);
 shan_router.get('/auth/me', shan_authRequired, shan_authController.shan_me);
 

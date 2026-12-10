@@ -338,3 +338,11 @@
 ```
 
 - 修改时间：2026-12-03 12:00
+
+### POST /api/auth/admin-register
+
+- 请求参数：`username`、`password`、`phone`、`adminCode`（管理员邀请码）
+- 请求示例：`{"username":"shanadmin","password":"123456","phone":"13800001234","adminCode":"shan-admin-2026"}`
+- 成功响应示例：`{"code":0,"msg":"管理员注册成功","data":{"token":"JWT","user":{"id":10,"username":"shanadmin","phone":"13800001234","role":"admin"}}}`
+- 失败响应：邀请码错误返回 403；用户名重复或参数不合法返回 400
+- 修改时间：2026-12-10 16:20
