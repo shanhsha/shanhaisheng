@@ -20,3 +20,6 @@ Thumbs.db
 !.trae/specs/**
 高级网页设计I*.doc
 高级网页设计I*.docx
+
+~$*.doc
+~$*.docx

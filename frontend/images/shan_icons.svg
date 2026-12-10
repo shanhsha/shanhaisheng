@@ -119,4 +119,84 @@
     <path d="M5.5 8h13l-1 12H6.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
     <path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
   </symbol>
+  <!-- 首页服务入口图标 -->
+  <symbol id="shan_icon_ticket" viewBox="0 0 24 24">
+    <path d="M3.5 7.5h17v2.4a2.1 2.1 0 0 0 0 4.2v2.4h-17v-2.4a2.1 2.1 0 0 0 0-4.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M14.6 8.2v7.6" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="shan_icon_hotel" viewBox="0 0 24 24">
+    <path d="M4 20.5V6.2L12 3v17.5M12 20.5h8V10h-8M20.5 20.5h-17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M7 8.2h2M7 11.6h2M7 15h2M15 13h2M15 16.4h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="shan_icon_flash" viewBox="0 0 24 24">
+    <path d="M13.4 2.6 6.2 13.8h4.6l-1.2 7.6 7.2-11.2h-4.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="shan_icon_medicine" viewBox="0 0 24 24">
+    <rect x="3.4" y="7.6" width="17.2" height="12.4" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M9 7.6V5.9A1.9 1.9 0 0 1 10.9 4h2.2A1.9 1.9 0 0 1 15 5.9v1.7M12 10.8v6M9 13.8h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="shan_icon_fork" viewBox="0 0 24 24">
+    <path d="M7 3.4v6.2a2 2 0 0 0 4 0V3.4M9 11.8v8.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M16.4 3.4c-1.5 1.5-2.2 3.4-2.2 5.5 0 1.6.9 2.7 2.2 2.7s2.2-1.1 2.2-2.7c0-2.1-.7-4-2.2-5.5zM16.4 11.6v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="shan_icon_game" viewBox="0 0 24 24">
+    <rect x="2.8" y="7.8" width="18.4" height="9.4" rx="4.7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M8 10.6v3.8M6.1 12.5h3.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="15.7" cy="11.4" r="0.95" fill="currentColor"/>
+    <circle cx="17.8" cy="13.5" r="0.95" fill="currentColor"/>
+  </symbol>
+  <symbol id="shan_icon_scooter" viewBox="0 0 24 24">
+    <circle cx="5.8" cy="17.6" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <circle cx="18.2" cy="17.6" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M8.6 17.6h6.8M12.8 17.6 10.4 7.2h3.2l2.4 10.4M15.2 7.2h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="shan_icon_bowl" viewBox="0 0 24 24">
+    <path d="M3.4 11.6h17.2c0 4.5-3.8 8.1-8.6 8.1s-8.6-3.6-8.6-8.1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M8.4 8.4c0-1.4 1-1.9 1-3.4M12 8.4c0-1.4 1-1.9 1-3.4M15.6 8.4c0-1.4 1-1.9 1-3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="shan_icon_film" viewBox="0 0 24 24">
+    <rect x="3" y="5.4" width="18" height="13.2" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M7.6 5.4v13.2M16.4 5.4v13.2M3 9.7h4.6M3 14.3h4.6M16.4 9.7H21M16.4 14.3H21M10.6 9.3l4 2.7-4 2.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="shan_icon_car" viewBox="0 0 24 24">
+    <path d="M4.6 15.6v-2l1.7-4.3A2 2 0 0 1 8.2 8h7.6a2 2 0 0 1 1.9 1.3l1.7 4.3v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <rect x="4" y="13.4" width="16" height="4.4" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M6.6 13.4 8 9.4h8l1.4 4M3.6 17.8h1.8M18.6 17.8h1.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="shan_icon_billiard" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  </symbol>
+  <symbol id="shan_icon_tooth" viewBox="0 0 24 24">
+    <path d="M12 4.4c-1.8-1.4-4-1.6-5.6-.4-1.9 1.4-2.1 4-1.6 7.2.3 1.7.6 3.4 1.2 5.5.3 1.2.8 3 1.8 3 1 0 1.3-1.6 1.6-3.2.3-1.6.7-2.7 2.6-2.7s2.3 1.1 2.6 2.7c.3 1.6.6 3.2 1.6 3.2 1 0 1.5-1.8 1.8-3 .6-2.1.9-3.8 1.2-5.5.5-3.2.3-5.8-1.6-7.2-1.6-1.2-3.8-1-5.6.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="shan_icon_apple" viewBox="0 0 24 24">
+    <path d="M12 8.4c-1.6-1-3.5-1.2-4.9-.2-1.7 1.1-2.2 3.5-1.4 5.8.7 2 2 4.4 3.4 4.4.9 0 1.4-.5 2.9-.5s2 .5 2.9.5c1.4 0 2.7-2.4 3.4-4.4.8-2.3.3-4.7-1.4-5.8-1.4-1-3.3-.8-4.9.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M12 8.3c0-1.7.8-3.1 2.5-3.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="shan_icon_grid" viewBox="0 0 24 24">
+    <rect x="4" y="4" width="6.4" height="6.4" rx="1.7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <rect x="13.6" y="4" width="6.4" height="6.4" rx="1.7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <rect x="4" y="13.6" width="6.4" height="6.4" rx="1.7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <rect x="13.6" y="13.6" width="6.4" height="6.4" rx="1.7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+  </symbol>
+  <symbol id="shan_icon_service" viewBox="0 0 24 24">
+    <path d="M4.5 14.4v-2.2a7.5 7.5 0 0 1 15 0v2.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    <rect x="3.2" y="12.8" width="4" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <rect x="16.8" y="12.8" width="4" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M18.8 18.8c0 1.5-1.4 2.4-3.4 2.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="shan_icon_scan" viewBox="0 0 24 24">
+    <path d="M4 8.6V6a2 2 0 0 1 2-2h2.6M20 8.6V6a2 2 0 0 0-2-2h-2.6M4 15.4V18a2 2 0 0 0 2 2h2.6M20 15.4V18a2 2 0 0 1-2 2h-2.6M3.4 12h17.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="shan_icon_caret_down" viewBox="0 0 24 24">
+    <path d="m7 9.6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="shan_icon_tuan" viewBox="0 0 24 24">
+    <circle cx="12" cy="12.4" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M7.6 6.4 6.1 3.4l3.3 1.6M16.4 6.4l1.5-3-3.3 1.6" fill="currentColor"/>
+    <circle cx="9.5" cy="11.4" r="1.1" fill="currentColor"/>
+    <circle cx="14.5" cy="11.4" r="1.1" fill="currentColor"/>
+    <path d="M10.1 14.7c1.1.9 2.7.9 3.8 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
 </svg>

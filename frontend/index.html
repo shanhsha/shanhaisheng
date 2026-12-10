@@ -1,9 +1,9 @@
-﻿<!--
+<!--
   姓名：单海晟
   学号：24001010307
-  时间：2026-12-03
+  时间：2026-12-07
   大模型：DeepSeek-V4.1-Flash
-  说明：美团模仿项目首页，包含定位、搜索、分类金刚区、轮播、限时优惠、推荐商家与 AI 点餐助手。
+  说明：美团模仿项目首页，包含黄色定位搜索头部、15 个服务入口、双列商家信息流与「小团」AI 点餐弹层。
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -15,129 +15,115 @@
   <link rel="stylesheet" href="css/shanhaisheng.css">
 </head>
 <body data-page="home">
-  <div class="shan_app">
-    <header class="shan_header">
-      <div class="shan_header__top">
-        <div class="shan_header__location">
-          <svg class="shan_icon shan_icon--18"><use href="images/shan_icons.svg#shan_icon_location"></use></svg>
-          <span>北京 · 中关村</span>
-        </div>
-        <div class="shan_header__links">
-          <a class="shan_header__badge" href="cart.html">
-            <svg class="shan_icon shan_icon--18"><use href="images/shan_icons.svg#shan_icon_cart"></use></svg>
-            购物车
-            <i class="shan_cartbar__count" data-shan-cart-count style="position:static;background:#1F1F1F;color:#FFD100;font-style:normal;">0</i>
+  <div class="shan_app shan_app--home">
+    <!-- 黄色头部：定位、客服、扫码、搜索、服务入口 -->
+    <header class="shan_home-head">
+      <div class="shan_home-head__top">
+        <a class="shan_home-location" href="javascript:void(0)" data-shan-soon="切换收货地址">
+          <svg class="shan_icon shan_icon--16"><use href="images/shan_icons.svg#shan_icon_location"></use></svg>
+          <span>大连东软信息学院(软件园校区)</span>
+          <svg class="shan_icon shan_icon--14"><use href="images/shan_icons.svg#shan_icon_caret_down"></use></svg>
+        </a>
+        <div class="shan_home-head__acts">
+          <a class="shan_home-act" href="javascript:void(0)" aria-label="客服" data-shan-soon="在线客服">
+            <svg class="shan_icon shan_icon--18"><use href="images/shan_icons.svg#shan_icon_service"></use></svg>
+            <i class="shan_home-act__dot"></i>
           </a>
-          <a href="profile.html" data-shan-username>未登录</a>
+          <a class="shan_home-act" href="javascript:void(0)" aria-label="扫一扫" data-shan-soon="扫一扫">
+            <svg class="shan_icon shan_icon--18"><use href="images/shan_icons.svg#shan_icon_scan"></use></svg>
+          </a>
         </div>
       </div>
-      <form class="shan_searchbar" action="search.html" method="get">
-        <svg class="shan_icon shan_icon--18"><use href="images/shan_icons.svg#shan_icon_search"></use></svg>
-        <input type="search" name="kw" placeholder="搜索商家、菜品，如：汉堡、奶茶" aria-label="搜索">
-        <button class="shan_searchbar__btn" type="submit">搜索</button>
+
+      <form class="shan_home-search" action="search.html" method="get">
+        <input type="search" name="kw" placeholder="搜索商家、菜品，如：汉堡、奶茶" aria-label="搜索商家或菜品">
+        <button class="shan_home-search__btn" type="submit">搜索</button>
       </form>
+
+      <!-- 15 个服务入口 -->
+      <nav class="shan_home-grid" aria-label="服务入口">
+        <a class="shan_home-entry shan_home-entry--orange" href="list.html">
+          <span class="shan_home-entry__icon"><svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_burger"></use></svg></span>
+          <span class="shan_home-entry__label">外卖</span>
+        </a>
+        <a class="shan_home-entry shan_home-entry--red" href="list.html?categoryId=4">
+          <span class="shan_home-entry__icon"><svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_ticket"></use></svg><i class="shan_home-entry__badge">最低价</i></span>
+          <span class="shan_home-entry__label">团购</span>
+        </a>
+        <a class="shan_home-entry shan_home-entry--blue" href="javascript:void(0)" data-shan-soon="酒店/旅行">
+          <span class="shan_home-entry__icon"><svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_hotel"></use></svg></span>
+          <span class="shan_home-entry__label">酒店/旅行</span>
+        </a>
+        <a class="shan_home-entry shan_home-entry--pink" href="list.html?categoryId=2">
+          <span class="shan_home-entry__icon"><svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_flash"></use></svg></span>
+          <span class="shan_home-entry__label">闪购</span>
+        </a>
+        <a class="shan_home-entry shan_home-entry--green" href="javascript:void(0)" data-shan-soon="看病买药">
+          <span class="shan_home-entry__icon"><svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_medicine"></use></svg></span>
+          <span class="shan_home-entry__label">看病买药</span>
+        </a>
+
+        <a class="shan_home-entry shan_home-entry--orange" href="list.html?categoryId=3">
+          <span class="shan_home-entry__icon"><svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_fork"></use></svg></span>
+          <span class="shan_home-entry__label">美食</span>
+        </a>
+        <a class="shan_home-entry shan_home-entry--violet" href="javascript:void(0)" data-shan-soon="休闲玩乐">
+          <span class="shan_home-entry__icon"><svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_game"></use></svg></span>
+          <span class="shan_home-entry__label">休闲玩乐</span>
+        </a>
+        <a class="shan_home-entry shan_home-entry--orange" href="javascript:void(0)" data-shan-soon="跑腿">
+          <span class="shan_home-entry__icon"><svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_scooter"></use></svg></span>
+          <span class="shan_home-entry__label">跑腿</span>
+        </a>
+        <a class="shan_home-entry shan_home-entry--red" href="list.html?categoryId=3">
+          <span class="shan_home-entry__icon"><svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_bowl"></use></svg><i class="shan_home-entry__badge">3.5</i></span>
+          <span class="shan_home-entry__label">拼好饭</span>
+        </a>
+        <a class="shan_home-entry shan_home-entry--pink" href="javascript:void(0)" data-shan-soon="电影演出">
+          <span class="shan_home-entry__icon"><svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_film"></use></svg></span>
+          <span class="shan_home-entry__label">电影演出</span>
+        </a>
+
+        <a class="shan_home-entry shan_home-entry--blue" href="javascript:void(0)" data-shan-soon="打车">
+          <span class="shan_home-entry__icon"><svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_car"></use></svg></span>
+          <span class="shan_home-entry__label">打车</span>
+        </a>
+        <a class="shan_home-entry shan_home-entry--blue" href="javascript:void(0)" data-shan-soon="台球">
+          <span class="shan_home-entry__icon"><svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_billiard"></use></svg></span>
+          <span class="shan_home-entry__label">台球</span>
+        </a>
+        <a class="shan_home-entry shan_home-entry--sky" href="javascript:void(0)" data-shan-soon="医疗牙科">
+          <span class="shan_home-entry__icon"><svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_tooth"></use></svg></span>
+          <span class="shan_home-entry__label">医疗牙科</span>
+        </a>
+        <a class="shan_home-entry shan_home-entry--green" href="list.html?categoryId=8">
+          <span class="shan_home-entry__icon"><svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_apple"></use></svg></span>
+          <span class="shan_home-entry__label">免费水果</span>
+        </a>
+        <a class="shan_home-entry shan_home-entry--gray" href="javascript:void(0)" data-shan-soon="更多服务">
+          <span class="shan_home-entry__icon"><svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_grid"></use></svg></span>
+          <span class="shan_home-entry__label">更多服务</span>
+        </a>
+      </nav>
     </header>
 
-    <main class="shan_page">
-      <!-- 分类金刚区 -->
-      <section class="shan_categories" id="shanCategoryList" aria-label="美食分类">
-        <div class="shan_skeleton__line"></div>
-        <div class="shan_skeleton__line"></div>
-        <div class="shan_skeleton__line"></div>
-        <div class="shan_skeleton__line"></div>
-      </section>
+    <main class="shan_home-main">
+      <!-- 双列商家信息流 -->
+      <div class="shan_home-feed" id="shanHomeFeed">
+        <div class="shan_home-col">
+          <div class="shan_skeleton"><div class="shan_skeleton__line"></div><div class="shan_skeleton__line shan_skeleton__line--short"></div></div>
+        </div>
+        <div class="shan_home-col">
+          <div class="shan_skeleton"><div class="shan_skeleton__line"></div><div class="shan_skeleton__line shan_skeleton__line--short"></div></div>
+        </div>
+      </div>
 
-      <!-- 轮播 -->
-      <section class="shan_banner" id="shanBanner" aria-label="活动轮播">
-        <div class="shan_banner__track" id="shanBannerTrack">
-          <div class="shan_banner__slide shan_banner__slide--1">
-            <span class="shan_banner__tag">今日必点</span>
-            <p class="shan_banner__title">好吃不过汉堡</p>
-            <p class="shan_banner__desc">麦当劳、华莱士限时满减，最快 25 分钟送达</p>
-          </div>
-          <div class="shan_banner__slide shan_banner__slide--2">
-            <span class="shan_banner__tag">限时优惠</span>
-            <p class="shan_banner__title">火锅烧烤季</p>
-            <p class="shan_banner__desc">海底捞、木屋烧烤下单立减，夜宵首选</p>
-          </div>
-          <div class="shan_banner__slide shan_banner__slide--3">
-            <span class="shan_banner__tag">清凉一夏</span>
-            <p class="shan_banner__title">奶茶第二杯半价</p>
-            <p class="shan_banner__desc">蜜雪冰城、喜茶、星巴克，冰饮即刻送达</p>
-          </div>
-        </div>
-        <div class="shan_banner__dots" id="shanBannerDots">
-          <span class="shan_banner__dot shan_banner__dot--active"></span>
-          <span class="shan_banner__dot"></span>
-          <span class="shan_banner__dot"></span>
-        </div>
-      </section>
-
-      <!-- 限时优惠 -->
-      <section class="shan_section">
-        <div class="shan_section__head">
-          <h2 class="shan_section__title">限时优惠</h2>
-          <span class="shan_section__more">每日 10:00 更新</span>
-        </div>
-        <div class="shan_card" style="display:flex;gap:10px;align-items:center;padding:12px 14px;">
-          <div style="width:44px;height:44px;border-radius:12px;background:#FFF7D6;display:flex;align-items:center;justify-content:center;color:#A97A00;">
-            <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_burger"></use></svg>
-          </div>
-          <div style="flex:1;min-width:0;">
-            <p style="font-size:14px;font-weight:600;">汉堡炸鸡 满 30 减 8</p>
-            <p style="font-size:12px;color:#7A7A7A;margin-top:2px;">麦当劳（中关村店）· 25 分钟送达</p>
-          </div>
-          <a class="shan_btn shan_btn--sm" href="detail.html?id=1">去下单</a>
-        </div>
-        <div class="shan_card" style="display:flex;gap:10px;align-items:center;padding:12px 14px;">
-          <div style="width:44px;height:44px;border-radius:12px;background:#FFF7D6;display:flex;align-items:center;justify-content:center;color:#A97A00;">
-            <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_drink"></use></svg>
-          </div>
-          <div style="flex:1;min-width:0;">
-            <p style="font-size:14px;font-weight:600;">奶茶饮品 第二杯半价</p>
-            <p style="font-size:12px;color:#7A7A7A;margin-top:2px;">蜜雪冰城（人大店）· 20 分钟送达</p>
-          </div>
-          <a class="shan_btn shan_btn--sm" href="detail.html?id=2">去下单</a>
-        </div>
-      </section>
-
-      <!-- AI 点餐助手 -->
-      <section class="shan_ai" id="shanAiPanel">
-        <div class="shan_ai__head">
-          <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_ai"></use></svg>
-          AI 点餐助手
-        </div>
-        <p class="shan_ai__desc">告诉 AI 你的口味和预算，为你推荐全站热门菜品。</p>
-        <form class="shan_ai__form" id="shanAiForm">
-          <input class="shan_ai__input" id="shanAiInput" type="text" placeholder="例如：不吃辣，预算 30 元" aria-label="口味偏好">
-          <button class="shan_ai__btn" type="submit">推荐</button>
-        </form>
-        <div class="shan_ai__loading" id="shanAiLoading">
-          <span class="shan_dot-pulse"></span> AI 正在为你挑选菜品...
-        </div>
-        <div class="shan_ai__result" id="shanAiResult"></div>
-      </section>
-
-      <!-- 推荐商家 -->
-      <section class="shan_section">
-        <div class="shan_section__head">
-          <h2 class="shan_section__title">附近商家</h2>
-          <a class="shan_section__more" href="list.html">
-            全部商家
-            <svg class="shan_icon shan_icon--14"><use href="images/shan_icons.svg#shan_icon_arrow"></use></svg>
-          </a>
-        </div>
-        <div id="shanShopList">
-          <div class="shan_skeleton">
-            <div class="shan_skeleton__line"></div>
-            <div class="shan_skeleton__line shan_skeleton__line--short"></div>
-          </div>
-          <div class="shan_skeleton">
-            <div class="shan_skeleton__line"></div>
-            <div class="shan_skeleton__line shan_skeleton__line--short"></div>
-          </div>
-        </div>
-      </section>
+      <div class="shan_home-more">
+        <a class="shan_home-more__btn" href="list.html">
+          查看更多商家
+          <svg class="shan_icon shan_icon--14"><use href="images/shan_icons.svg#shan_icon_arrow"></use></svg>
+        </a>
+      </div>
 
       <footer class="shan_footer-links">
         单海晟 · 24001010307 · 美团模仿与制作<br>
@@ -158,6 +144,7 @@
       <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_back" style="transform:rotate(90deg);"></use></svg>
     </a>
 
+    <!-- 底部导航：首页 / 分类 / 小团 / 购物车 / 我的 -->
     <nav class="shan_tabbar" aria-label="底部导航">
       <a class="shan_tabbar__item" data-tab="home" href="index.html">
         <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_home"></use></svg>
@@ -167,15 +154,56 @@
         <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_fastfood"></use></svg>
         <span>分类</span>
       </a>
-      <a class="shan_tabbar__item" data-tab="orders" href="orders.html">
-        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_order"></use></svg>
-        <span>订单</span>
+      <button class="shan_tabbar__item shan_tabbar__item--center" id="shanTuanBtn" type="button">
+        <span class="shan_tabbar__tuan">
+          <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_tuan"></use></svg>
+        </span>
+        <span>小团</span>
+      </button>
+      <a class="shan_tabbar__item shan_tabbar__cart" data-tab="cart" href="cart.html">
+        <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_cart"></use></svg>
+        <i class="shan_tabbar__badge" data-shan-cart-count>0</i>
+        <span>购物车</span>
       </a>
       <a class="shan_tabbar__item" data-tab="profile" href="profile.html">
         <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_mine"></use></svg>
         <span>我的</span>
       </a>
     </nav>
+
+    <!-- 小团 AI 点餐弹层 -->
+    <div class="shan_sheet" id="shanTuanSheet" role="dialog" aria-modal="true" aria-label="小团 AI 点餐助手">
+      <div class="shan_sheet__mask" data-shan-sheet-close></div>
+      <div class="shan_sheet__panel shan_tuan">
+        <div class="shan_tuan__head">
+          <span class="shan_tuan__avatar">
+            <svg class="shan_icon"><use href="images/shan_icons.svg#shan_icon_tuan"></use></svg>
+          </span>
+          <div>
+            <p class="shan_tuan__title">小团 · AI 点餐助手</p>
+            <p class="shan_tuan__desc">说说口味和预算，我来帮你挑菜品</p>
+          </div>
+          <button class="shan_tuan__close" type="button" aria-label="关闭" data-shan-sheet-close>×</button>
+        </div>
+
+        <div class="shan_tuan__quick">
+          <button class="shan_tuan__chip" type="button" data-shan-quick="不吃辣，来点清淡的">不吃辣</button>
+          <button class="shan_tuan__chip" type="button" data-shan-quick="想吃肉，预算 40 元">想吃肉</button>
+          <button class="shan_tuan__chip" type="button" data-shan-quick="下午茶，奶茶和甜品">下午茶</button>
+          <button class="shan_tuan__chip" type="button" data-shan-quick="夜宵，来点烧烤">夜宵</button>
+        </div>
+
+        <form class="shan_tuan__form" id="shanAiForm">
+          <input class="shan_tuan__input" id="shanAiInput" type="text" placeholder="例如：不吃辣，预算 30 元" aria-label="口味偏好">
+          <button class="shan_tuan__btn" type="submit">推荐</button>
+        </form>
+
+        <div class="shan_tuan__loading" id="shanAiLoading">
+          <span class="shan_dot-pulse"></span> 小团正在为你挑选菜品...
+        </div>
+        <div class="shan_tuan__result" id="shanAiResult"></div>
+      </div>
+    </div>
   </div>
 
   <script src="js/shan_common.js"></script>
